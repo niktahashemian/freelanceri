@@ -1,241 +1,1036 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>اسلایدر سه تصویری</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background-color: #f5f5f5;
-        }
-        
-        .slider-container {
-            position: relative;
-            width: 100%;
-            max-width: 800px;
-            margin: 0 auto;
-            overflow: hidden;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        .slider {
-            display: flex;
-            transition: transform 0.5s ease-in-out;
-            height: 400px;
-        }
-        
-        .slide {
-            min-width: 100%;
-            position: relative;
-        }
-        
-        .slide img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        .slider-nav {
-            position: absolute;
-            top: 50%;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            padding: 0 20px;
-            transform: translateY(-50%);
-            z-index: 10;
-        }
-        
-        .nav-btn {
-            background: rgba(255, 255, 255, 0.7);
-            color: #333;
-            border: none;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            font-size: 24px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        
-        .nav-btn:hover {
-            background: rgba(255, 255, 255, 0.9);
-        }
-        
-        .slider-dots {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 10px;
-            z-index: 10;
-        }
-        
-        .dot {
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.5);
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        
-        .dot.active {
-            background: white;
-            transform: scale(1.2);
-        }
-        
-        @media (max-width: 768px) {
-            .slider {
-                height: 300px;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .slider {
-                height: 250px;
+    <!DOCTYPE html>
+    <html lang="fa" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>مدیریت پروفایل فریلنسر</title>
+        <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Vazirmatn', sans-serif;
             }
             
-            .nav-btn {
-                width: 40px;
+            body {
+                background-color: #f5f7f9;
+                color: #333;
+                line-height: 1.6;
+                padding: 20px;
+            }
+            
+            .container {
+                max-width: 1000px;
+                margin: 0 auto;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+                overflow: hidden;
+            }
+            
+            header {
+                background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+                color: white;
+                padding: 20px;
+                text-align: center;
+            }
+            
+            .logo {
+                font-size: 24px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .logo img {
                 height: 40px;
+            }
+            
+            .manager-header {
+                padding: 30px 20px;
+                text-align: center;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .manager-header h1 {
+                font-size: 28px;
+                color: #4f46e5;
+                margin-bottom: 10px;
+            }
+            
+            .manager-header p {
+                color: #666;
+                font-size: 16px;
+            }
+            .tabs{display:flex;gap:8px; padding:0 14px; border-top:1px solid var(--border); border-bottom:1px solid var(--border)}
+    .tab{padding:12px 14px; cursor:pointer; border-bottom:2px solid transparent; color:#111827b0}
+    .tab.active{border-color:var(--brand); color:#111827}
+    .tabpanes > section{display:none}
+    .tabpanes > section.active{display:block}
+    .section{padding:16px}
+            
+            .profile-creation-form {
+                padding: 20px;
+            }
+            
+            .form-section {
+                margin-bottom: 30px;
+                padding: 20px;
+                background: #f9fafb;
+                border-radius: 8px;
+                
+            }
+            
+            .form-section h3 {
+                font-size: 18px;
+                color: #4f46e5;
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            
+            
+            .form-row {
+                display: flex;
+                gap: 15px;
+                margin-bottom: 15px;
+            }
+            
+            .form-group {
+                flex: 1;
+                margin-bottom: 15px;
+            }
+            
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 500;
+                color: #374151;
+            }
+            
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                width: 100%;
+                padding: 12px 15px;
+                border: 1px solid #d1d5db;
+                border-radius: 6px;
+                font-size: 14px;
+                transition: border-color 0.3s;
+            }
+            
+            .form-group input:focus,
+            .form-group textarea:focus,
+            .form-group select:focus {
+                outline: none;
+                border-color: #4f46e5;
+                box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+            }
+            
+            .form-group small {
+                display: block;
+                margin-top: 5px;
+                color: #6b7280;
+                font-size: 12px;
+            }
+            
+            
+            .profile-image-upload {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                color: blue plum;
+                margin-bottom: 15px;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            
+            .image-preview {
+                width: 150px;
+                height: 150px;
+                border-radius: 50%;
+                overflow: hidden;
+                position: relative;
+                border: 3px solid #ebe5eb;
+                cursor: pointer;
+            }
+            
+            .image-preview img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            
+            .upload-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                opacity: 0;
+                transition: opacity 0.3s;
+            }
+            
+            .image-preview:hover .upload-overlay {
+                opacity: 1;
+            }
+            
+            .btn-upload {
+                padding: 10px 20px;
+                background: #4f46e5;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 14px;
+                transition: background 0.3s;
+            }
+            .row {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+            .row input {
+                width: 100%;
+                background: #fff;
+                border: 1px solid var(--border);
+                color: var(--text);
+                padding: 10px 12px;
+                border-radius: 12px;
+            }
+            
+            .btn-upload:hover {
+                background: #4338ca;
+            }
+            
+            .skills-input-container {
+                margin-top: 15px;
+            }
+            
+            .skills-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 15px;
+            }
+            
+            .skill-tag {
+                display: inline-flex;
+                align-items: center;
+                background: #e0e7ff;
+                color: #3730a3;
+                padding: 6px 12px;
+                border-radius: 20px;
+                font-size: 14px;
+            }
+            
+            .remove-skill {
+                background: none;
+                border: none;
+                color: #3730a3;
+                margin-right: 5px;
+                cursor: pointer;
+                font-size: 16px;
+            }
+            
+            .skill-input-group {
+                display: flex;
+                gap: 10px;
+            }
+            
+            .skill-input-group input {
+                flex: 1;
+                padding: 10px 15px;
+                border: 1px solid #d1d5db;
+                border-radius: 6px;
+            }
+            
+            .skill-input-group button {
+                padding: 10px 20px;
+                background: #4f46e5;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+            }
+            
+            .working-hours-edit {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .working-day-edit {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .day-label {
+                min-width: 120px;
+                font-weight: 500;
+            }
+            
+            .time-inputs {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .time-inputs input {
+                padding: 8px 12px;
+                border: 1px solid #d1d5db;
+                border-radius: 6px;
+            }
+            
+            .off-day {
+                color: #6b7280;
+                font-style: italic;
+            }
+            
+            .privacy-settings {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .privacy-option {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .privacy-option input {
+                width: 18px;
+                height: 18px;
+            }
+            
+            .form-actions {
+                display: flex;
+                justify-content: center;
+                gap: 15px;
+                margin-top: 30px;
+                padding: 20px;
+                border-top: 1px solid #e5e7eb;
+            }
+            
+            .btn-preview, .btn-create {
+                padding: 12px 25px;
+                border: none;
+                border-radius: 6px;
+                font-size: 16px;
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+            
+            .btn-preview {
+                background: #e0e7ff;
+                color: #3730a3;
+            }
+            
+            .btn-preview:hover {
+                background: #c7d2fe;
+            }
+            
+            .btn-create {
+                background: #4f46e5;
+                color: white;
+            }
+            
+            .btn-create:hover {
+                background: #4338ca;
+            }
+            
+            .profile-preview-modal {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 1000;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .profile-preview-content {
+                background: white;
+                border-radius: 12px;
+                width: 90%;
+                max-width: 700px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            
+            .profile-preview-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            
+            .profile-preview-header h3 {
                 font-size: 20px;
+                color: #4f46e5;
             }
             
-            .dot {
-                width: 12px;
-                height: 12px;
+            .close-preview-modal {
+                background: none;
+                border: none;
+                font-size: 24px;
+                cursor: pointer;
+                color: #6b7280;
             }
-        }
-    </style>
-</head>
-<body>
-    <div class="slider-container">
-        <div class="slider" id="slider">
-            <div class="slide">
-                <img src="https://source.unsplash.com/random/800x400/?nature" alt="تصویر طبیعت">
+            
+            .profile-preview-body {
+                padding: 20px;
+            }
+            
+            .profile-preview-footer {
+                display: flex;
+                justify-content: center;
+                gap: 15px;
+                padding: 20px;
+                border-top: 1px solid #e5e7eb;
+            }
+            
+            .btn-close-preview, .btn-edit-preview {
+                padding: 10px 20px;
+                border: none;
+                border-radius: 6px;
+                font-size: 14px;
+                cursor: pointer;
+            }
+            
+            .btn-close-preview {
+                background: #f3f4f6;
+                color: #374151;
+            }
+            
+            .btn-edit-preview {
+                background: #4f46e5;
+                color: white;
+            }
+            
+            .success-notification {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #22c55e;
+                color: white;
+                padding: 16px 24px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 3000;
+                animation: slideIn 0.3s ease;
+            }
+            
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+            
+            @media (max-width: 768px) {
+                .form-row {
+                    flex-direction: column;
+                    gap: 0;
+                }
+                
+                .working-day-edit {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <div class="logo">
+                    <i class="fas fa-crown"></i>
+                    <span>اسنپ‌برند</span>
+                </div>
+            </header>
+            <div class="form-section">
+                <h3>عکس پروفایل</h3>
+                <div class="profile-image-upload">
+                    <div class="image-preview">
+                        <img id="imagePreview" src="https://via.placeholder.com/150/4f46e5/ffffff?text=عکس+پروفایل" alt="پیش‌نمایش">
+                        <div class="upload-overlay">
+                            <i class="fas fa-camera"></i>
+                            <span>انتخاب عکس</span>
+                        </div>
+                    </div>
+                    <input type="file" id="profileImageInput" accept="image/*" style="display: none;">
+                    <button type="button" class="btn-upload" onclick="document.getElementById('profileImageInput').click()">
+                        انتخاب عکس جدید
+                    </button>
+                </div>
             </div>
-            <div class="slide">
-                <img src="https://source.unsplash.com/random/800x400/?city" alt="تصویر شهر">
+            <div class="tabs">
+                <div class="tab active" data-tab="profile">پروفایل</div>
+                <div class="tab" data-tab="portfolio">نمونه‌کارها</div>
+                <div class="tab" data-tab="products">محصولات من</div>
+                <div class="tab" data-tab="plan">پلن فعال</div>
             </div>
-            <div class="slide">
-                <img src="https://source.unsplash.com/random/800x400/?technology" alt="تصویر تکنولوژی">
-            </div>
-        </div>
-        
-        <div class="slider-nav">
-            <button class="nav-btn" id="prev-btn">❮</button>
-            <button class="nav-btn" id="next-btn">❯</button>
-        </div>
-        
-        <div class="slider-dots" id="slider-dots">
-            <!-- نقاط به صورت خودکار اضافه می‌شوند -->
-        </div>
-    </div>
+            <!-- Profile Creation Form -->
+            <div class="profile-creation-form">
+                <form id="freelancerProfileForm">
+                    <div class="form-section">
+                        <h3>اطلاعات شخصی</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">نام و نام خانوادگی *</label>
+                                <input type="text" id="fullName" name="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="username">عنوان شغلی *</label>
+                                <input type="text" id="username" name="username" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobTitle">درباره من *</label>
+                            <input type="text" id="jobTitle" name="jobTitle" placeholder="مثال: طراح گرافیک، برنامه‌نویس وب" required>
+                        </div>
+                        <div class="accordion" id="skillsAcc">
+                            <div class="group open">
+                                <h4><span>طراحی گرافیک</span>
+                                    <span>▾</span></h4>
+                                    <div class="content">
+                                        <label class="checkline">
+                                            <input type="checkbox" data-val="لوگو و هویت">
+                                            <span>لوگو و هویت</span>
+                                        </label>
+                                            <label class="checkline"><input type="checkbox" data-val="پست و استوری"> 
+                                                <span>پست و استوری</span>
+                                            </label>
+                                            <label class="checkline">
+                                                <input type="checkbox" data-val="بنر تبلیغاتی">
+                                                <span>بنر تبلیغاتی</span>
+                                            </label>
+                                            <label class="checkline">
+                                                <input type="checkbox" data-val="کاتالوگ/کارت">
+                                                 <span>کاتالوگ/کارت</span></label>
+                                            <label class="checkline">
+                                                <input type="checkbox" data-val="کاور">
+                                                 <span>کاور</span>
+                                            </label>
+                                                <label class="checkline">
+                                                    <input type="checkbox" data-val="بسته&zwnj;بندی">
+                                                     <span>بسته&zwnj;بندی</span></label></div></div>
+                                                     <div class="group"><h4><span>تصویرسازی و هنر دیجیتال</span>
+                                                        <span>▾</span>
+                                                    </h4><div class="content">
+                                                        <label class="checkline">
+                                                            <input type="checkbox" data-val="کتاب کودک">
+                                                             <span>کتاب کودک</span></label>
+                                                             <label class="checkline">
+                                                                <input type="checkbox" data-val="فانتزی/رئال">
+                                                                 <span>فانتزی/رئال</span></label><label class="checkline">
+                                                                    <input type="checkbox" data-val="کاراکتر/کانسپت"> 
+                                                                    <span>کاراکتر/کانسپت</span></label>
+                                                                    <label class="checkline">
+                                                                        <input type="checkbox" data-val="NFT">
+                                                                         <span>NFT</span></label>
+                                                                         <label class="checkline">
+                                                                            <input type="checkbox" data-val="تبلیغاتی">
+                                                                             <span>تبلیغاتی</span></label></div></div>
+                                                                             <div class="group"><h4><span>ویدیو/موشن/انیمیشن</span>
+                                                                                <span>▾</span>
+                                                                            </h4><div class="content">
+                                                                                <label class="checkline">
+                                                                                    <input type="checkbox" data-val="تدوین">
+                                                                                     <span>تدوین</span></label><label class="checkline">
+                                                                                        <input type="checkbox" data-val="ریلز/کلیپ"> 
+                                                                                        <span>ریلز/کلیپ</span></label>
+                                                                                        <label class="checkline">
+                                                                                            <input type="checkbox" data-val="موشن&zwnj;گرافی">
+                                                                                             <span>موشن&zwnj;گرافی</span></label>
+                                                                                             <label class="checkline">
+                                                                                                <input type="checkbox" data-val="انیمیشن 2D/3D">
+                                                                                                 <span>انیمیشن 2D/3D</span></label>
+                                                                                                 <label class="checkline">
+                                                                                                    <input type="checkbox" data-val="استاپ موشن">
+                                                                                                     <span>استاپ موشن</span></label>
+                                                                                                     <label class="checkline">
+                                                                                                        <input type="checkbox" data-val="آموزشی">
+                                                                                                         <span>آموزشی</span></label></div></div>
+                                                                                                         <div class="group"><h4><span>صدا و موسیقی</span>
+                                                                                                            <span>▾</span></h4><div class="content">
+                                                                                                                <label class="checkline">
+                                                                                                                    <input type="checkbox" data-val="نریشن/دوبله">
+                                                                                                                     <span>نریشن/دوبله</span></label>
+                                                                                                                     <label class="checkline">
+                                                                                                                        <input type="checkbox" data-val="میکس صدا"> 
+                                                                                                                        <span>میکس صدا</span></label><label class="checkline">
+                                                                                                                            <input type="checkbox" data-val="موسیقی اختصاصی">
+                                                                                                                             <span>موسیقی اختصاصی</span></label>
+                                                                                                                             <label class="checkline">
+                                                                                                                                <input type="checkbox" data-val="افکت صوتی"> 
+                                                                                                                                <span>افکت صوتی</span></label><label class="checkline">
+                                                                                                                                    <input type="checkbox" data-val="پادکست"> 
+                                                                                                                                    <span>پادکست</span></label></div></div>
+                                                                                                                                    <div class="group">
+                                                                                                                                        <h4><span>کپی&zwnj;رایتینگ</span>
+                                                                                                                                            <span>▾</span>
+                                                                                                                                        </h4><div class="content">
+                                                                                                                                            <label class="checkline">
+                                                                                                                                                <input type="checkbox" data-val="برندینگ/کمپین">
+                                                                                                                                                 <span>برندینگ/کمپین</span></label>
+                                                                                                                                                 <label class="checkline"><input type="checkbox" data-val="اسکریپت ویدیو">
+                                                                                                                                                     <span>اسکریپت ویدیو</span></label>
+                                                                                                                                                     <label class="checkline"><input type="checkbox" data-val="متن وب/لندینگ">
+                                                                                                                                                         <span>متن وب/لندینگ</span></label>
+                                                                                                                                                         <label class="checkline">
+                                                                                                                                                            <input type="checkbox" data-val="شعار تبلیغاتی">
+                                                                                                                                                             <span>شعار تبلیغاتی</span>
+                                                                                                                                                        </label>
+                                                                                                                                                             <label class="checkline">
+                                                                                                                                                                <input type="checkbox" data-val="ترجمه/بازنویسی">
+                                                                                                                                                                 <span>ترجمه/بازنویسی</span></label>
+                                                                                                                                                                 <label class="checkline">
+                                                                                                                                                                    <input type="checkbox" data-val="ویراستاری">
+                                                                                                                                                                     <span>ویراستاری</span></label></div></div>
+                                                                                                                                                                     <div class="group">
+                                                                                                                                                                        <h4><span>مدیریت شبکه&zwnj;های اجتماعی و تولید محتوا</span>
+                                                                                                                                                                            <span>▾</span>
+                                                                                                                                                                        </h4>
+                                                                                                                                                                            <div class="content">
+                                                                                                                                                                                <label class="checkline">
+                                                                                                                                                                                    <input type="checkbox" data-val="محتوای متنی"> <span>محتوای متنی</span></label>
+                                                                                                                                                                                <label class="checkline">
+                                                                                                                                                                                    <input type="checkbox" data-val="محتوای بصری/ویدئویی">
+                                                                                                                                                                                     <span>محتوای بصری/ویدئویی</span></label>
+                                                                                                                                                                                     <label class="checkline">
+                                                                                                                                                                                        <input type="checkbox" data-val="مدیریت صفحات"> 
+                                                                                                                                                                                        <span>مدیریت صفحات</span></label><label class="checkline">
+                                                                                                                                                                                            <input type="checkbox" data-val="تعامل/کمپین"> 
+                                                                                                                                                                                            <span>تعامل/کمپین</span></label>
+                                                                                                                                                                                            <label class="checkline">
+                                                                                                                                                                                                <input type="checkbox" data-val="رشد/اینفلوئنسر"> 
+                                                                                                                                                                                                <span>رشد/اینفلوئنسر</span></label></div></div>
+                                                                                                                                                                                                <div class="group"><h4><span>طراحی و توسعه وب&zwnj;سایت</span>
+                                                                                                                                                                                                    <span>▾</span>
+                                                                                                                                                                                                </h4><div class="content">
+                                                                                                                                                                                                    <label class="checkline">
+                                                                                                                                                                                                        <input type="checkbox" data-val="وردپرس"> 
+                                                                                                                                                                                                        <span>وردپرس</span></label><label class="checkline">
+                                                                                                                                                                                                            <input type="checkbox" data-val="Webflow/Wix">
+                                                                                                                                                                                                             <span>Webflow/Wix</span></label>
+                                                                                                                                                                                                             <label class="checkline">
+                                                                                                                                                                                                                <input type="checkbox" data-val="UI/UX"> 
+                                                                                                                                                                                                                <span>UI/UX</span></label>
+                                                                                                                                                                                                                <label class="checkline">
+                                                                                                                                                                                                                    <input type="checkbox" data-val="فروشگاه">
+                                                                                                                                                                                                                     <span>فروشگاه</span></label>
+                                                                                                                                                                                                                     <label class="checkline">
+                                                                                                                                                                                                                        <input type="checkbox" data-val="لندینگ&zwnj;پیج"> 
+                                                                                                                                                                                                                        <span>لندینگ&zwnj;پیج</span></label>
+                                                                                                                                                                                                                        <label class="checkline">
+                                                                                                                                                                                                                            <input type="checkbox" data-val="پشتیبانی">
+                                                                                                                                                                                                                             <span>پشتیبانی</span></label></div></div>
+                                                                                                                                                                                                                             <div class="group">
+                                                                                                                                                                                                                                <h4>
+                                                                                                                                                                                                                                    <span>برنامه&zwnj;نویسی و توسعه نرم&zwnj;افزار</span>
+                                                                                                                                                                                                                                    <span>▾</span></h4>
+                                                                                                                                                                                                                                    <div class="content">
+                                                                                                                                                                                                                                        <label class="checkline">
+                                                                                                                                                                                                                                            <input type="checkbox" data-val="وب فرانت/بک">
+                                                                                                                                                                                                                                             <span>وب فرانت/بک</span></label>
+                                                                                                                                                                                                                                             <label class="checkline">
+                                                                                                                                                                                                                                                <input type="checkbox" data-val="موبایل">
+                                                                                                                                                                                                                                                 <span>موبایل</span></label>
+                                                                                                                                                                                                                                                 <label class="checkline">
+                                                                                                                                                                                                                                                    <input type="checkbox" data-val="ربات/اتوماسیون">
+                                                                                                                                                                                                                                                     <span>ربات/اتوماسیون</span></label>
+                                                                                                                                                                                                                                                     <label class="checkline">
+                                                                                                                                                                                                                                                        <input type="checkbox" data-val="اپلیکیشن">
+                                                                                                                                                                                                                                                         <span>اپلیکیشن</span></label>
+                                                                                                                                                                                                                                                         <label class="checkline">
+                                                                                                                                                                                                                                                            <input type="checkbox" data-val="API/یکپارچه&zwnj;سازی">
+                                                                                                                                                                                                                                                             <span>API/یکپارچه&zwnj;سازی</span></label>
+                                                                                                                                                                                                                                                             <label class="checkline">
+                                                                                                                                                                                                                                                                <input type="checkbox" data-val="دیتابیس">
+                                                                                                                                                                                                                                                                 <span>دیتابیس</span></label></div></div>
+                                                                                                                                                                                                                                                                 <div class="group">
+                                                                                                                                                                                                                                                                    <h4><span>هوش مصنوعی و علم داده</span>
+                                                                                                                                                                                                                                                                        <span>▾</span></h4>
+                                                                                                                                                                                                                                                                        <div class="content">
+                                                                                                                                                                                                                                                                            <label class="checkline">
+                                                                                                                                                                                                                                                                                <input type="checkbox" data-val="ML">
+                                                                                                                                                                                                                                                                                 <span>ML</span></label>
+                                                                                                                                                                                                                                                                                 <label class="checkline">
+                                                                                                                                                                                                                                                                                <input type="checkbox" data-val="CV">
+                                                                                                                                                                                                                                                                                 <span>CV</span></label>
+                                                                                                                                                                                                                                                                                 <label class="checkline">
+                                                                                                                                                                                                                                                                                    <input type="checkbox" data-val="NLP"> 
+                                                                                                                                                                                                                                                                                    <span>NLP</span></label>
+                                                                                                                                                                                                                                                                                    <label class="checkline">
+                                                                                                                                                                                                                                                                                        <input type="checkbox" data-val="تحلیل/مصورسازی">
+                                                                                                                                                                                                                                                                                         <span>تحلیل/مصورسازی</span></label>
+                                                                                                                                                                                                                                                                                    <label class="checkline">
+                                                                                                                                                                                                                                                                                        <input type="checkbox" data-val="مدل&zwnj;های پیش&zwnj;بینی"> <span>مدل&zwnj;های پیش&zwnj;بینی</span></label><label class="checkline"><input type="checkbox" data-val="LLM/ChatGPT"> <span>LLM/ChatGPT</span></label></div></div><div class="group"><h4><span>سئو و بازاریابی دیجیتال</span><span>▾</span></h4><div class="content"><label class="checkline"><input type="checkbox" data-val="سئوی تکنیکال"> <span>سئوی تکنیکال</span></label><label class="checkline"><input type="checkbox" data-val="سئوی محتوا"> <span>سئوی محتوا</span></label><label class="checkline"><input type="checkbox" data-val="Google Ads"> <span>Google Ads</span></label><label class="checkline"><input type="checkbox" data-val="تبلیغات اینستاگرام"> <span>تبلیغات اینستاگرام</span></label><label class="checkline"><input type="checkbox" data-val="ایمیل مارکتینگ"> <span>ایمیل مارکتینگ</span></label><label class="checkline"><input type="checkbox" data-val="اتوماسیون"> <span>اتوماسیون</span></label><label class="checkline"><input type="checkbox" data-val="CRO"> <span>CRO</span></label></div></div><div class="group"><h4><span>عکاسی</span><span>▾</span></h4><div class="content"><label class="checkline"><input type="checkbox" data-val="محصول"> <span>محصول</span></label><label class="checkline"><input type="checkbox" data-val="تبلیغاتی"> <span>تبلیغاتی</span></label><label class="checkline"><input type="checkbox" data-val="پرسونال"> <span>پرسونال</span></label></div></div></div>
+                    <div class="form-section">
+                        <h3>اطلاعات تماس</h3>
+                        <div class="skills-input-container">
+                            <div class="skills-tags" id="skillsTags"></div>
+                            <div class="skill-input-group">
+                                <input type="text" id="skillInput" placeholder="مهارت جدید اضافه کنید...">
+                                <button type="button" id="addSkillBtn">افزودن</button>
+                            </div>
+                        </div>
+                    </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const slider = document.getElementById('slider');
-            const prevBtn = document.getElementById('prev-btn');
-            const nextBtn = document.getElementById('next-btn');
-            const dotsContainer = document.getElementById('slider-dots');
-            
-            const slides = document.querySelectorAll('.slide');
-            let currentIndex = 0;
-            let slideInterval;
-            
-            // ایجاد نقاط نشانگر
-            function createDots() {
-                slides.forEach((_, index) => {
-                    const dot = document.createElement('div');
-                    dot.classList.add('dot');
-                    if (index === 0) dot.classList.add('active');
-                    dot.addEventListener('click', () => {
-                        goToSlide(index);
-                    });
-                    dotsContainer.appendChild(dot);
+                    <div class="form-section">
+                        <h3>تنظیمات حریم خصوصی</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">شماره تلفن *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+98 912 123 4567">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">ایمیل *</label>
+                                <input type="email" id="email" name="email" placeholder="example@email.com">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="telegram">تلگرام *</label>
+                                <input type="text" id="telegram" name="telegram" placeholder="@username">
+                            </div>
+                            <div class="form-group">
+                                <label for="whatsapp">واتساپ *</label>
+                                <input type="tel" id="whatsapp" name="whatsapp" placeholder="+98 912 123 4567">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="linkedin">لینکدین *</label>
+                            <input type="url" id="linkedin" name="linkedin" placeholder="linkedin.com/in/username">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>تنظیمات حریم خصوصی</h3>
+                        <div class="privacy-settings">
+                            <div class="privacy-option">
+                                <input type="checkbox" id="showContactInfo" checked>
+                                <label for="showContactInfo">نمایش اطلاعات تماس *</label>
+                            </div>
+                            <div class="privacy-option">
+                                <input type="checkbox" id="showWorkingHours" checked>
+                                <label for="showWorkingHours">نمایش ساعات کاری *</label>
+                            </div>
+                            <div class="privacy-option">
+                                <input type="checkbox" id="showOnlineStatus" checked>
+                                <label for="showOnlineStatus">نمایش وضعیت آنلاین</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-preview" onclick="previewProfile()">پیش‌نمایش پروفایل</button>
+                        <button type="submit" class="btn-create">ایجاد پروفایل</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Profile Preview Modal -->
+            <div id="profilePreviewModal" class="profile-preview-modal">
+                <div class="profile-preview-content">
+                    <div class="profile-preview-header">
+                        <h3>پیش‌نمایش پروفایل</h3>
+                        <button class="close-preview-modal">&times;</button>
+                    </div>
+                    <div class="profile-preview-body" id="profilePreviewBody">
+                        <!-- Profile preview content will be inserted here -->
+                    </div>
+                    <div class="profile-preview-footer">
+                        <button type="button" class="btn-close-preview" onclick="closePreviewModal()">بستن</button>
+                        <button type="button" class="btn-edit-preview" onclick="editFromPreview()">ویرایش</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Navigation functionality
+            function setupToggle(tId, pId){
+                const t=document.getElementById(tId), p=document.getElementById(pId);
+                t.addEventListener('click',()=>{
+                    const open=p.classList.contains('open');
+                    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('open'));
+                    document.querySelectorAll('.toggle').forEach(x=>x.setAttribute('aria-expanded','false'));
+                    if(!open){p.classList.add('open');t.setAttribute('aria-expanded','true');}
                 });
             }
             
-            // رفتن به اسلاید مشخص
-            function goToSlide(index) {
-                currentIndex = index;
-                updateSlider();
-                resetInterval();
-            }
+            document.addEventListener('click',e=>{
+                if(!e.target.closest('.panel')&&!e.target.closest('.toggle')){
+                    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('open'));
+                    document.querySelectorAll('.toggle').forEach(x=>x.setAttribute('aria-expanded','false'));
+                }
+            });
             
-            // به‌روزرسانی اسلایدر
-            function updateSlider() {
-                slider.style.transform = `translateX(-${currentIndex * 100}%)`;
-                updateDots();
-            }
+            document.addEventListener('keydown',e=>{
+                if(e.key==="Escape"){
+                    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('open'));
+                    document.querySelectorAll('.toggle').forEach(x=>x.setAttribute('aria-expanded','false'));
+                }
+            });
             
-            // به‌روزرسانی نقاط فعال
-            function updateDots() {
-                const dots = document.querySelectorAll('.dot');
-                dots.forEach((dot, index) => {
-                    dot.classList.toggle('active', index === currentIndex);
-                });
-            }
-            
-            // اسلاید بعدی
-            function nextSlide() {
-                currentIndex = (currentIndex + 1) % slides.length;
-                updateSlider();
-            }
-            
-            // اسلاید قبلی
-            function prevSlide() {
-                currentIndex = (currentIndex - 1 + slides.length) % slides.length;
-                updateSlider();
-            }
-            
-            // تنظیم تایمر خودکار
-            function startInterval() {
-                slideInterval = setInterval(nextSlide, 3000);
-            }
-            
-            // ریست تایمر
-            function resetInterval() {
-                clearInterval(slideInterval);
-                startInterval();
-            }
-            
-            // رویدادهای کلیک
-            function setupClickEvents() {
-                nextBtn.addEventListener('click', () => {
-                    nextSlide();
-                    resetInterval();
+            // Profile creation functionality
+            const profileImageInput = document.getElementById('profileImageInput');
+            const imagePreview = document.getElementById('imagePreview');
+            const skillInput = document.getElementById('skillInput');
+            const addSkillBtn = document.getElementById('addSkillBtn');
+            const skillsTags = document.getElementById('skillsTags');
+            const profilePreviewModal = document.getElementById('profilePreviewModal');
+            const closePreviewModalBtn = document.querySelector('.close-preview-modal');
+
+            // Handle profile image upload
+            profileImageInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        imagePreview.src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Add new skill
+            addSkillBtn.addEventListener('click', function() {
+                const skillText = skillInput.value.trim();
+                if (skillText) {
+                    addSkillTag(skillText);
+                    skillInput.value = '';
+                }
+            });
+
+            skillInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addSkillBtn.click();
+                }
+            });
+
+            function addSkillTag(skillText) {
+                const skillTag = document.createElement('span');
+                skillTag.className = 'skill-tag';
+                skillTag.innerHTML = `${skillText} <button type="button" class="remove-skill">&times;</button>`;
+                
+                skillTag.querySelector('.remove-skill').addEventListener('click', function() {
+                    skillTag.remove();
                 });
                 
-                prevBtn.addEventListener('click', () => {
-                    prevSlide();
-                    resetInterval();
-                });
+                skillsTags.appendChild(skillTag);
             }
-            
-            // مقداردهی اولیه
-            function init() {
-                createDots();
-                setupClickEvents();
-                startInterval();
+
+            // Remove skill tags
+            skillsTags.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-skill')) {
+                    e.target.parentElement.remove();
+                }
+            });
+
+            // Preview profile
+            function previewProfile() {
+                const formData = getFormData();
+                const previewHTML = generateProfilePreview(formData);
+                document.getElementById('profilePreviewBody').innerHTML = previewHTML;
+                profilePreviewModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
             }
-            
-            init();
-        });
-    </script>
-</body>
-</html>
+
+            function closePreviewModal() {
+                profilePreviewModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+
+            function editFromPreview() {
+                closePreviewModal();
+                document.querySelector('.profile-creation-form').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            closePreviewModalBtn.addEventListener('click', closePreviewModal);
+
+            // Close modal when clicking outside
+            profilePreviewModal.addEventListener('click', function(e) {
+                if (e.target === profilePreviewModal) {
+                    closePreviewModal();
+                }
+            });
+
+            // Get form data
+            function getFormData() {
+                const skills = Array.from(document.querySelectorAll('#skillsTags .skill-tag'))
+                    .map(tag => tag.textContent.replace('×', '').trim());
+                
+                return {
+                    fullName: document.getElementById('fullName').value || 'نام کاربری',
+                    username: document.getElementById('username').value || 'username',
+                    jobTitle: document.getElementById('jobTitle').value || 'عنوان شغلی',
+                    bio: document.getElementById('bio').value || 'درباره من: توضیح کوتاه درباره تخصص و تجربه',
+                    profileImage: imagePreview.src,
+                    skills: skills,
+                    phone: document.getElementById('phone').value || '+98 912 123 4567',
+                    email: document.getElementById('email').value || 'freelancer@example.com',
+                    telegram: document.getElementById('telegram').value || '@freelancer_username',
+                    whatsapp: document.getElementById('whatsapp').value || '+98 912 123 4567',
+                    linkedin: document.getElementById('linkedin').value || 'linkedin.com/in/freelancer'
+                };
+            }
+            // Tabs
+    qsa('.tab').forEach(t=> t.onclick=()=>{
+        qsa('.tab').forEach(x=>x.classList.remove('active')); t.classList.add('active');
+        qsa('.tabpanes > section').forEach(s=>s.classList.remove('active')); qs('#'+t.dataset.tab).classList.add('active');
+    });
+
+            // Generate profile preview HTML
+            function generateProfilePreview(data) {
+                return `
+                    <div class="profile-preview">
+                        <div class="profile-header">
+                            <div class="profile-image-container">
+                                <img src="${data.profileImage}" alt="عکس پروفایل" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover;">
+                            </div>
+                            <div class="profile-info">
+                                <h2>${data.fullName}</h2>
+                                <p>${data.jobTitle}</p>
+                                <p>${data.bio}</p>
+                                <div class="profile-actions">
+                                    <button class="btn-follow" style="padding: 8px 16px; background: #4f46e5; color: white; border: none; border-radius: 6px; margin: 5px;">دنبال کردن</button>
+                                    <button class="btn-contact" style="padding: 8px 16px; background: #e0e7ff; color: #3730a3; border: none; border-radius: 6px; margin: 5px;">اطلاعات تماس</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stats" style="display: flex; justify-content: space-around; margin: 20px 0; padding: 15px; background: #f9fafb; border-radius: 8px;">
+                            <div>وضعیت اشتراک: فعال</div>
+                            <div>آیتم‌ها: ۰</div>
+                            <div>بازدیدها: ۰</div>
+                            <div>لایک‌ها: ۰</div>
+                        </div>
+
+                        <div class="skills" style="margin: 20px 0;">
+                            <h3>مهارت‌ها:</h3>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+                                ${data.skills.map(skill => `<span style="background: #e0e7ff; color: #3730a3; padding: 6px 12px; border-radius: 20px;">${skill}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <div class="contact-info" style="margin: 20px 0;">
+                            <h3>اطلاعات تماس:</h3>
+                            <p>تلفن: ${data.phone}</p>
+                            <p>ایمیل: ${data.email}</p>
+                            <p>تلگرام: ${data.telegram}</p>
+                            <p>واتساپ: ${data.whatsapp}</p>
+                            <p>لینکدین: ${data.linkedin}</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Handle form submission
+            document.getElementById('freelancerProfileForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = getFormData();
+                
+                // Validate required fields
+                if (!formData.fullName || !formData.username || !formData.jobTitle || !formData.bio) {
+                    alert('لطفاً تمام فیلدهای اجباری را پر کنید');
+                    return;
+                }
+
+                // Save profile data to localStorage
+                const profiles = JSON.parse(localStorage.getItem('freelancerProfiles') || '[]');
+                const newProfile = {
+                    id: Date.now().toString(),
+                    name: formData.fullName,
+                    title: formData.jobTitle,
+                    about: formData.bio,
+                    avatar: formData.profileImage,
+                    skills: formData.skills,
+                    contactInfo: {
+                        phone: formData.phone,
+                        telegram: formData.telegram,
+                        whatsapp: formData.whatsapp
+                    },
+                    isPublished: true,
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                };
+                
+                profiles.push(newProfile);
+                localStorage.setItem('freelancerProfiles', JSON.stringify(profiles));
+
+                // Show success message
+                showSuccessMessage('پروفایل شما با موفقیت ایجاد و منتشر شد!');
+                
+                // Redirect to freelancers management page after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'modiriat-freelancers.html';
+                }, 2000);
+            });
+
+            function showSuccessMessage(message) {
+                const notification = document.createElement('div');
+                notification.className = 'success-notification';
+                notification.textContent = message;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: #22c55e;
+                    color: white;
+                    padding: 16px 24px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 3000;
+                    animation: slideIn 0.3s ease;
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
+
+            // Add CSS animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        </script>
+    </body>
+    </html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پرداخت‌ها - پنل کارفرما</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/payments.css">
+</head>
+<body>
+    <!-- Header (Same as employer-panel.html) -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="./assets/img/logo png 2_103307.png" alt="">
+            </div>
+            <div class="user-menu">
+                <div class="notifications">
+                    <i class="fas fa-bell notification-icon"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/40" alt="کاربر" class="user-avatar">
+                    <span>احمد محمدی</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Sidebar (Same as employer-panel.html) -->
+        
+
+        <!-- Content Area -->
+        <main class="content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">پرداخت‌ها</h1>
+                <button class="btn-primary" onclick="openModal('newPaymentModal')">
+                    <i class="fas fa-plus"></i>
+                    پرداخت جدید
+                </button>
+            </div>
+
+            <!-- Payment Stats -->
+            <div class="payment-stats">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">125M</div>
+                    <div class="stat-label">مجموع پرداخت‌ها (تومان)</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">18</div>
+                    <div class="stat-label">پرداخت‌های موفق</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">در انتظار تایید</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon red">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">1</div>
+                    <div class="stat-label">پرداخت‌های ناموفق</div>
+                </div>
+            </div>
+
+            <!-- Payment Tabs -->
+            <div class="payment-tabs">
+                <button class="tab-btn active" onclick="switchTab('history')">تاریخچه پرداخت‌ها</button>
+                <button class="tab-btn" onclick="switchTab('methods')">روش‌های پرداخت</button>
+                <button class="tab-btn" onclick="switchTab('invoices')">صورتحساب‌ها</button>
+            </div>
+
+            <!-- Tab Content: History -->
+            <div id="history" class="tab-content active">
+                <div class="section">
+                    <div class="section-header">
+                        <h3 class="section-title">تاریخچه پرداخت‌ها</h3>
+                        <button class="btn-secondary">دانلود خروجی</button>
+                    </div>
+                    
+                    <div class="payment-history">
+                        <div class="payment-item">
+                            <div class="payment-info">
+                                <div class="payment-icon-small">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div class="payment-details">
+                                    <div class="payment-title">پرداخت پروژه طراحی سایت</div>
+                                    <div class="payment-date">1403/02/20 - 14:30</div>
+                                </div>
+                            </div>
+                            <div class="payment-amount">5,000,000 تومان</div>
+                            <div class="payment-status completed">موفق</div>
+                            <div class="payment-actions">
+                                <button class="btn-secondary" style="padding: 5px 15px; font-size: 12px;">جزئیات</button>
+                                <button class="btn-secondary" style="padding: 5px 15px; font-size: 12px;">رسید</button>
+                            </div>
+                        </div>
+
+                        <div class="payment-item">
+                            <div class="payment-info">
+                                <div class="payment-icon-small">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="payment-details">
+                                    <div class="payment-title">پرداخت پروژه اپلیکیشن</div>
+                                    <div class="payment-date">1403/01/25 - 10:15</div>
+                                </div>
+                            </div>
+                            <div class="payment-amount">8,000,000 تومان</div>
+                            <div class="payment-status completed">موفق</div>
+                            <div class="payment-actions">
+                                <button class="btn-secondary" style="padding: 5px 15px; font-size: 12px;">جزئیات</button>
+                                <button class="btn-secondary" style="padding: 5px 15px; font-size: 12px;">رسید</button>
+                            </div>
+                        </div>
+
+                        <div class="payment-item">
+                            <div class="payment-info">
+                                <div class="payment-icon-small">
+                                    <i class="fas fa-paint-brush"></i>
+                                </div>
+                                <div class="payment-details">
+                                    <div class="payment-title">پیش‌پرداخت پروژه برندینگ</div>
+                                    <div class="payment-date">1403/03/05 - 16:45</div>
+                                </div>
+                            </div>
+                            <div class="payment-amount">1,500,000 تومان</div>
+                            <div class="payment-status pending">در انتظار تایید</div>
+                            <div class="payment-actions">
+                                <button class="btn-secondary" style="padding: 5px 15px; font-size: 12px;">جزئیات</button>
+                                <button class="btn-success" style="padding: 5px 15px; font-size: 12px;">پیگیری</button>
+                            </div>
+                        </div>
+
+                        <div class="payment-item">
+                            <div class="payment-info">
+                                <div class="payment-icon-small">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="payment-details">
+                                    <div class="payment-title">پرداخت محتوای اجتماعی</div>
+                                    <div class="payment-date">1403/02/28 - 11:20</div>
+                                </div>
+                            </div>
+                            <div class="payment-amount">2,000,000 تومان</div>
+                            <div class="payment-status completed">موفق</div>
+                            <div class="payment-actions">
+                                <button class="btn-secondary" style="padding: 5px 15px; font-size: 12px;">جزئیات</button>
+                                <button class="btn-secondary" style="padding: 5px 15px; font-size: 12px;">رسید</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Methods -->
+            <div id="methods" class="tab-content">
+                <div class="section">
+                    <div class="section-header">
+                        <h3 class="section-title">روش‌های پرداخت</h3>
+                        <button class="btn-secondary">افزودن روش جدید</button>
+                    </div>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method selected">
+                            <div class="payment-method-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="payment-method-name">کارت به کارت</div>
+                            <div class="payment-method-desc">پرداخت مستقیم با کارت بانکی</div>
+                        </div>
+
+                        <div class="payment-method">
+                            <div class="payment-method-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="payment-method-name">حساب بانکی</div>
+                            <div class="payment-method-desc">انتقال از حساب بانکی</div>
+                        </div>
+
+                        <div class="payment-method">
+                            <div class="payment-method-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="payment-method-name">کیف پول</div>
+                            <div class="payment-method-desc">استفاده از موجودی کیف پول</div>
+                        </div>
+
+                        <div class="payment-method">
+                            <div class="payment-method-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="payment-method-name">پرداخت در محل</div>
+                            <div class="payment-method-desc">پرداخت نقدی در محل</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Invoices -->
+            <div id="invoices" class="tab-content">
+                <div class="section">
+                    <div class="section-header">
+                        <h3 class="section-title">صورتحساب‌ها</h3>
+                        <button class="btn-secondary">دانلود همه</button>
+                    </div>
+                    
+                    <div class="payment-history">
+                        <div class="payment-item">
+                            <div class="payment-info">
+                                <div class="payment-icon-small">
+                                    <i class="fas fa-file-invoice"></i>
+                                </div>
+                                <div class="payment-details">
+                                    <div class="payment-title">صورتحساب #1234</div>
+                                    <div class="payment-date">1403/02/20</div>
+                                </div>
+                            </div>
+                            <div class="payment-amount">5,000,000 تومان</div>
+                            <div class="payment-status completed">پرداخت شده</div>
+                            <div class="payment-actions">
+                                <button class="btn-secondary" style="padding: 5px 15px; font-size: 12px;">دانلود</button>
+                                <button class="btn-secondary" style="padding: 5px 15px; font-size: 12px;">چاپ</button>
+                            </div>
+                        </div>
+
+                        <div class="payment-item">
+                            <div class="payment-info">
+                                <div class="payment-icon-small">
+                                    <i class="fas fa-file-invoice"></i>
+                                </div>
+                                <div class="payment-details">
+                                    <div class="payment-title">صورتحساب #1235</div>
+                                    <div class="payment-date">1403/01/25</div>
+                                </div>
+                            </div>
+                            <div class="payment-amount">8,000,000 تومان</div>
+                            <div class="payment-status completed">پرداخت شده</div>
+                            <div class="payment-actions">
+                                <button class="btn-secondary" style="padding: 5px 15px; font-size: 12px;">دانلود</button>
+                                <button class="btn-secondary" style="padding: 5px 15px; font-size: 12px;">چاپ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Payment Modal -->
+    <div id="newPaymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">پرداخت جدید</h3>
+                <button class="modal-close" onclick="closeModal('newPaymentModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form>
+                <div class="form-group">
+                    <label class="form-label">نوع پرداخت</label>
+                    <select class="form-control">
+                        <option>نوع پرداخت را انتخاب کنید</option>
+                        <option>پرداخت پروژه</option>
+                        <option>پیش‌پرداخت</option>
+                        <option>پرداخت اقساطی</option>
+                        <option>شارژ کیف پول</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">مبلغ (تومان)</label>
+                    <input type="text" class="form-control" placeholder="مبلغ را وارد کنید...">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">روش پرداخت</label>
+                    <select class="form-control">
+                        <option>روش پرداخت را انتخاب کنید</option>
+                        <option>کارت به کارت</option>
+                        <option>حساب بانکی</option>
+                        <option>کیف پول</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">توضیحات</label>
+                    <textarea class="form-control" rows="3" placeholder="توضیحات پرداخت را وارد کنید..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal('newPaymentModal')">انصراف</button>
+                    <button type="submit" class="btn-primary">تایید پرداخت</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./assets/css/payments.css"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پیام‌ها - پنل کارفرما</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/modiriat-messages.css">
+</head>
+<body>
+    <!-- Header (Same as employer-panel.html) -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/40x40/FFFFFF/0066CC?text=SB" alt="اسنپ برند">
+                <span>اسنپ برند</span>
+            </div>
+            <div class="user-menu">
+                <div class="notifications">
+                    <a href="./panelekarfarma.html">داشبورد</a>
+                    <i class="fas fa-bell notification-icon"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/40" alt="کاربر" class="user-avatar">
+                    <span>احمد محمدی</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Sidebar (Same as employer-panel.html) -->
+        
+
+        <!-- Content Area -->
+        <main class="content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">پیام‌ها</h1>
+                <button class="btn-primary" onclick="openModal('newMessageModal')">
+                    <i class="fas fa-plus"></i>
+                    پیام جدید
+                </button>
+            </div>
+
+            <!-- Conversations List -->
+            <div class="conversations-list">
+                <div class="conversations-header">
+                    <h3>مکالمات</h3>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="جستجو در مکالمات...">
+                </div>
+                
+                <!-- Conversation Item 1 -->
+                <div class="conversation-item active" onclick="selectConversation(this, 'علی رضایی')">
+                    <div class="conversation-header">
+                        <img src="https://via.placeholder.com/50" alt="فریلنسر" class="conversation-avatar">
+                        <div class="conversation-info">
+                            <div class="conversation-name">علی رضایی</div>
+                            <div class="conversation-time">10:30</div>
+                        </div>
+                        <span class="unread-badge">2</span>
+                    </div>
+                    <div class="conversation-preview">سلام، در مورد پروژه طراحی سایت فروشگاهی می‌خواستم اطلاعاتی بدم...</div>
+                </div>
+
+                <!-- Conversation Item 2 -->
+                <div class="conversation-item" onclick="selectConversation(this, 'سارا اکبری')">
+                    <div class="conversation-header">
+                        <img src="https://via.placeholder.com/50" alt="فریلنسر" class="conversation-avatar">
+                        <div class="conversation-info">
+                            <div class="conversation-name">سارا اکبری</div>
+                            <div class="conversation-time">دیروز</div>
+                        </div>
+                    </div>
+                    <div class="conversation-preview">فایل‌های نهایی طراحی اپلیکیشن رو براتون آپلود کردم...</div>
+                </div>
+
+                <!-- Conversation Item 3 -->
+                <div class="conversation-item" onclick="selectConversation(this, 'مریم احمدی')">
+                    <div class="conversation-header">
+                        <img src="https://via.placeholder.com/50" alt="فریلنسر" class="conversation-avatar">
+                        <div class="conversation-info">
+                            <div class="conversation-name">مریم احمدی</div>
+                            <div class="conversation-time">2 روز پیش</div>
+                        </div>
+                    </div>
+                    <div class="conversation-preview">محتوای هفته آینده شبکه‌های اجتماعی آماده است...</div>
+                </div>
+
+                <!-- Conversation Item 4 -->
+                <div class="conversation-item" onclick="selectConversation(this, 'رضا قاسمی')">
+                    <div class="conversation-header">
+                        <img src="https://via.placeholder.com/50" alt="فریلنسر" class="conversation-avatar">
+                        <div class="conversation-info">
+                            <div class="conversation-name">رضا قاسمی</div>
+                            <div class="conversation-time">1 هفته پیش</div>
+                        </div>
+                    </div>
+                    <div class="conversation-preview">پیشنهاد قیمت برای پروژه بک‌اند رو براتون ارسال کردم...</div>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-area">
+                <div class="chat-header">
+                    <div class="chat-user-info">
+                        <img src="https://via.placeholder.com/40" alt="فریلنسر" class="chat-user-avatar">
+                        <div class="chat-user-details">
+                            <h4>علی رضایی</h4>
+                            <div class="chat-user-status">آنلاین</div>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button title="تماس صوتی"><i class="fas fa-phone"></i></button>
+                        <button title="تماس تصویری"><i class="fas fa-video"></i></button>
+                        <button title="اطلاعات بیشتر"><i class="fas fa-info-circle"></i></button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Received Message -->
+                    <div class="message">
+                        <img src="https://via.placeholder.com/35" alt="فرستنده" class="message-avatar">
+                        <div class="message-content">
+                            <div class="message-text">سلام، در مورد پروژه طراحی سایت فروشگاهی می‌خواستم اطلاعاتی بدم که طراحی به مرحله نهایی رسیده و برای تست آماده است.</div>
+                            <div class="message-time">10:25</div>
+                        </div>
+                    </div>
+
+                    <!-- Sent Message -->
+                    <div class="message sent">
+                        <img src="https://via.placeholder.com/35" alt="فرستنده" class="message-avatar">
+                        <div class="message-content">
+                            <div class="message-text">عالی! لطفا لینک تست رو برام ارسال کن تا بررسی کنم.</div>
+                            <div class="message-time">10:28</div>
+                        </div>
+                    </div>
+
+                    <!-- Received Message -->
+                    <div class="message">
+                        <img src="https://via.placeholder.com/35" alt="فرستنده" class="message-avatar">
+                        <div class="message-content">
+                            <div class="message-text">حتماً. لینک رو در پیام خصوصی براتون ارسال می‌کنم. همچنین فایل‌های طراحی رو هم آپلود کردم که می‌تونید دانلود کنید.</div>
+                            <div class="message-time">10:30</div>
+                        </div>
+                    </div>
+
+                    <!-- Sent Message -->
+                    <div class="message sent">
+                        <img src="https://via.placeholder.com/35" alt="فرستنده" class="message-avatar">
+                        <div class="message-content">
+                            <div class="message-text">ممنون از زحماتت. حتما بررسی می‌کنم و بازخورد رو بهت می‌دم.</div>
+                            <div class="message-time">10:32</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input">
+                    <textarea id="messageInput" placeholder="پیام خود را تایپ کنید..." onkeypress="handleKeyPress(event)"></textarea>
+                    <button id="sendButton" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Message Modal -->
+    <div id="newMessageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">پیام جدید</h3>
+                <button class="modal-close" onclick="closeModal('newMessageModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form>
+                <div class="form-group">
+                    <label class="form-label">گیرنده پیام</label>
+                    <select class="form-control">
+                        <option>فریلنسر را انتخاب کنید</option>
+                        <option>علی رضایی</option>
+                        <option>سارا اکبری</option>
+                        <option>مریم احمدی</option>
+                        <option>رضا قاسمی</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">موضوع پیام</label>
+                    <input type="text" class="form-control" placeholder="موضوع پیام را وارد کنید...">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">متن پیام</label>
+                    <textarea class="form-control" rows="4" placeholder="متن پیام را وارد کنید..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal('newMessageModal')">انصراف</button>
+                    <button type="submit" class="btn-primary">ارسال پیام</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./assets/js/modiriat-massage.js"></script>
+</body>
+</html>

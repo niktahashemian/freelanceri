@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تنظیمات - پنل کارفرما</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles (same as employer-panel.html) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            direction: rtl;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: #0066CC;
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo img {
+            height: 40px;
+            margin-left: 10px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notifications {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-icon {
+            font-size: 20px;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background-color: #FFC107;
+            color: #333;
+            font-size: 12px;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .main-layout {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            padding: 30px 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 30px;
+            color: #495057;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: #e3f2fd;
+            color: #0066CC;
+            border-right: 3px solid #0066CC;
+        }
+
+        .sidebar-menu i {
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .btn-primary {
+            background-color: #0066CC;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: #6C757D;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        /* Settings Specific Styles */
+        .settings-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+
+        .settings-sidebar {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            padding: 20px 0;
+        }
+
+        .settings-nav {
+            list-style: none;
+        }
+
+        .settings-nav li {
+            margin-bottom: 5px;
+        }
+
+        .settings-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: #495057;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .settings-nav a:hover,
+        .settings-nav a.active {
+            background-color: #e3f2fd;
+            color: #0066CC;
+            border-right: 3px solid #0066CC;
+        }
+
+        .settings-nav i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .settings-content {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+        }
+
+        .settings-section {
+            display: none;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #0066CC;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-help {
+            font-size: 12px;
+            color: #6C757D;
+            margin-top: 5px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-cancel {
+            background-color: #6C757D;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn-cancel:hover {
+            background-color: #5a6268;
+        }
+
+        .profile-image-upload {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .current-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #0066CC;
+        }
+
+        .upload-controls {
+            flex: 1;
+        }
+
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .file-upload input[type=file] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-upload-label {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #0066CC;
+            color: white;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover .file-upload-label {
+            background-color: #0052a3;
+        }
+
+        .upload-hint {
+            font-size: 14px;
+            color: #6C757D;
+            margin-top: 10px;
+        }
+
+        .security-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .security-item:last-child {
+            border-bottom: none;
+        }
+
+        .security-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .security-title {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .security-desc {
+            font-size: 14px;
+            color: #6C757D;
+        }
+
+        .security-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .notification-desc {
+            font-size: 14px;
+            color: #6C757D;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 25px;
+            background-color: #ccc;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background-color: #0066CC;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background-color: white;
+            top: 2px;
+            right: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active::after {
+            right: 27px;
+        }
+
+        .connected-accounts {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .account-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .account-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .account-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: #0066CC;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .account-details {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .account-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .account-email {
+            font-size: 14px;
+            color: #6C757D;
+        }
+
+        .account-status {
+            font-size: 14px;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: 500;
+        }
+
+        .account-status.connected {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .account-status.disconnected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .settings-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .settings-sidebar {
+                order: 2;
+            }
+            
+            .settings-content {
+                order: 1;
+            }
+            
+            .settings-nav {
+                display: flex;
+                overflow-x: auto;
+                padding: 0 15px;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .settings-nav li {
+                margin-bottom: 0;
+                margin-left: 10px;
+            }
+            
+            .settings-nav a {
+                white-space: nowrap;
+                border-right: none;
+                border-bottom: 3px solid transparent;
+            }
+            
+            .settings-nav a:hover,
+            .settings-nav a.active {
+                border-right: none;
+                border-bottom: 3px solid #0066CC;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                order: 2;
+            }
+            
+            .content {
+                order: 1;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+                padding: 0 15px;
+            }
+            
+            .sidebar-menu li {
+                margin-bottom: 0;
+                margin-left: 10px;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-image-upload {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Same as employer-panel.html) -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/40x40/FFFFFF/0066CC?text=SB" alt="اسنپ برند">
+                <span>اسنپ برند</span>
+            </div>
+            <div class="user-menu">
+            <a href="./panelekarfarma.html">داشبورد</a>
+                <div class="notifications">
+                    <i class="fas fa-bell notification-icon"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/40" alt="کاربر" class="user-avatar">
+                    <span>احمد محمدی</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Sidebar (Same as employer-panel.html) -->
+        
+        <!-- Content Area -->
+        <main class="content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">تنظیمات</h1>
+                <button class="btn-primary">
+                    <i class="fas fa-save"></i>
+                    ذخیره تغییرات
+                </button>
+            </div>
+
+            <!-- Settings Container -->
+            <div class="settings-container">
+                <!-- Settings Sidebar -->
+                <div class="settings-sidebar">
+                    <ul class="settings-nav">
+                        <li><a href="#" class="active" onclick="showSection('profile')"><i class="fas fa-user"></i> پروفایل</a></li>
+                        <li><a href="#" onclick="showSection('account')"><i class="fas fa-user-cog"></i> حساب کاربری</a></li>
+                        <li><a href="#" onclick="showSection('security')"><i class="fas fa-shield-alt"></i> امنیت</a></li>
+                        <li><a href="#" onclick="showSection('notifications')"><i class="fas fa-bell"></i> اعلان‌ها</a></li>
+                        <li><a href="#" onclick="showSection('billing')"><i class="fas fa-credit-card"></i> صورتحساب</a></li>
+                        <li><a href="#" onclick="showSection('connected')"><i class="fas fa-link"></i> حساب‌های متصل</a></li>
+                    </ul>
+                </div>
+
+                <!-- Settings Content -->
+                <div class="settings-content">
+                    <!-- Profile Section -->
+                    <div id="profile" class="settings-section active">
+                        <div class="section-header">
+                            <h2 class="section-title">اطلاعات پروفایل</h2>
+                        </div>
+
+                        <div class="profile-image-upload">
+                            <img src="https://via.placeholder.com/120" alt="پروفایل" class="current-image">
+                            <div class="upload-controls">
+                                <div class="file-upload">
+                                    <input type="file" id="profile-image" accept="image/*">
+                                    <label for="profile-image" class="file-upload-label">
+                                        <i class="fas fa-camera"></i> تغییر تصویر
+                                    </label>
+                                </div>
+                                <p class="upload-hint">تصویر باید مربعی باشد و حداکثر حجم 2MB</p>
+                            </div>
+                        </div>
+
+                        <form>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">نام و نام خانوادگی</label>
+                                    <input type="text" class="form-control" value="احمد محمدی">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">نام کاربری</label>
+                                    <input type="text" class="form-control" value="ahmad_mohammadi">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">ایمیل</label>
+                                    <input type="email" class="form-control" value="ahmad@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">شماره تماس</label>
+                                    <input type="tel" class="form-control" value="09123456789">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">شرکت/سازمان</label>
+                                <input type="text" class="form-control" value="شرکت فناوری برتر">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">وبسایت</label>
+                                <input type="url" class="form-control" value="https://example.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">بیوگرافی</label>
+                                <textarea class="form-control" rows="4">مدیر عامل شرکت فناوری برتر با بیش از 10 سال سابقه در زمینه IT و توسعه نرم‌افزار.</textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-cancel">انصراف</button>
+                                <button type="submit" class="btn-primary">ذخیره تغییرات</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Account Section -->
+                    <div id="account" class="settings-section">
+                        <div class="section-header">
+                            <h2 class="section-title">تنظیمات حساب کاربری</h2>
+                        </div>
+
+                        <form>
+                            <div class="form-group">
+                                <label class="form-label">ایمیل فعلی</label>
+                                <input type="email" class="form-control" value="ahmad@example.com" disabled>
+                                <p class="form-help">برای تغییر ایمیل، با پشتیبانی تماس بگیرید</p>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">رمز عبور فعلی</label>
+                                <input type="password" class="form-control" placeholder="رمز عبور فعلی را وارد کنید">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">رمز عبور جدید</label>
+                                <input type="password" class="form-control" placeholder="رمز عبور جدید را وارد کنید">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">تکرار رمز عبور جدید</label>
+                                <input type="password" class="form-control" placeholder="رمز عبور جدید را تکرار کنید">
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-cancel">انصراف</button>
+                                <button type="submit" class="btn-primary">تغییر رمز عبور</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Security Section -->
+                    <div id="security" class="settings-section">
+                        <div class="section-header">
+                            <h2 class="section-title">امنیت حساب</h2>
+                        </div>
+
+                        <div class="security-item">
+                            <div class="security-info">
+                                <div class="security-title">تأیید دو مرحله‌ای</div>
+                                <div class="security-desc">برای افزایش امنیت حساب، تأیید دو مرحله‌ای را فعال کنید</div>
+                            </div>
+                            <div class="security-actions">
+                                <button class="btn-secondary">فعال‌سازی</button>
+                            </div>
+                        </div>
+
+                        <div class="security-item">
+                            <div class="security-info">
+                                <div class="security-title">ورود با اثر انگشت</div>
+                                <div class="security-desc">برای ورود سریع‌تر، اثر انگشت خود را ثبت کنید</div>
+                            </div>
+                            <div class="security-actions">
+                                <button class="btn-secondary">ثبت اثر انگشت</button>
+                            </div>
+                        </div>
+
+                        <div class="security-item">
+                            <div class="security-info">
+                                <div class="security-title">تاریخچه ورود به حساب</div>
+                                <div class="security-desc">مشاهده تاریخچه ورودهای اخیر به حساب کاربری</div>
+                            </div>
+                            <div class="security-actions">
+                                <button class="btn-secondary">مشاهده</button>
+                            </div>
+                        </div>
+
+                        <div class="security-item">
+                            <div class="security-info">
+                                <div class="security-title">دستگاه‌های متصل</div>
+                                <div class="security-desc">مدیریت دستگاه‌های متصل به حساب کاربری</div>
+                            </div>
+                            <div class="security-actions">
+                                <button class="btn-secondary">مدیریت</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Section -->
+                    <div id="notifications" class="settings-section">
+                        <div class="section-header">
+                            <h2 class="section-title">تنظیمات اعلان‌ها</h2>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <div class="notification-title">اعلان‌های ایمیل</div>
+                                <div class="notification-desc">دریافت اعلان‌های مهم از طریق ایمیل</div>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <div class="notification-title">اعلان‌های مرورگر</div>
+                                <div class="notification-desc">نمایش اعلان‌ها در مرورگر</div>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <div class="notification-title">اعلان‌های پروژه‌ها</div>
+                                <div class="notification-desc">اطلاع‌رسانی در مورد وضعیت پروژه‌ها</div>
+                            </div>
+                            <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <div class="notification-title">اعلان‌های پیام‌ها</div>
+                                <div class="notification-desc">اطلاع‌رسانی در مورد پیام‌های جدید</div>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <div class="notification-title">اعلان‌های پرداخت</div>
+                                <div class="notification-desc">اطلاع‌رسانی در مورد پرداخت‌ها و صورتحساب‌ها</div>
+                            </div>
+                            <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+                        </div>
+                    </div>
+
+                    <!-- Billing Section -->
+                    <div id="billing" class="settings-section">
+                        <div class="section-header">
+                            <h2 class="section-title">صورتحساب و پرداخت</h2>
+                        </div>
+
+                        <form>
+                            <div class="form-group">
+                                <label class="form-label">روش پرداخت پیش‌فرض</label>
+                                <select class="form-control">
+                                    <option>کارت به کارت</option>
+                                    <option>حساب بانکی</option>
+                                    <option>کیف پول</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">صورتحساب الکترونیکی</label>
+                                <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                                <p class="form-help">دریافت صورتحساب‌ها به صورت الکترونیکی</p>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">یادآوری پرداخت</label>
+                                <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                                <p class="form-help">ارسال یادآوری قبل از تاریخ سررسید پرداخت</p>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-cancel">انصراف</button>
+                                <button type="submit" class="btn-primary">ذخیره تنظیمات</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Connected Accounts Section -->
+                    <div id="connected" class="settings-section">
+                        <div class="section-header">
+                            <h2 class="section-title">حساب‌های متصل</h2>
+                        </div>
+
+                        <div class="connected-accounts">
+                            <div class="account-item">
+                                <div class="account-info">
+                                    <div class="account-icon">
+                                        <i class="fab fa-google"></i>
+                                    </div>
+                                    <div class="account-details">
+                                        <div class="account-name">Google</div>
+                                        <div class="account-email">ahmad@gmail.com</div>
+                                    </div>
+                                </div>
+                                <div class="account-status connected">متصل</div>
+                            </div>
+
+                            <div class="account-item">
+                                <div class="account-info">
+                                    <div class="account-icon">
+                                        <i class="fab fa-linkedin"></i>
+                                    </div>
+                                    <div class="account-details">
+                                        <div class="account-name">LinkedIn</div>
+                                        <div class="account-email">ahmad@linkedin.com</div>
+                                    </div>
+                                </div>
+                                <div class="account-status connected">متصل</div>
+                            </div>
+
+                            <div class="account-item">
+                                <div class="account-info">
+                                    <div class="account-icon">
+                                        <i class="fab fa-github"></i>
+                                    </div>
+                                    <div class="account-details">
+                                        <div class="account-name">GitHub</div>
+                                        <div class="account-email">ahmad@github.com</div>
+                                    </div>
+                                </div>
+                                <div class="account-status disconnected">قطع شده</div>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary" style="margin-top: 20px;">
+                            <i class="fas fa-plus"></i>
+                            افزودن حساب جدید
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="./assets/js/settings.js"></script>
+</body>
+</html>

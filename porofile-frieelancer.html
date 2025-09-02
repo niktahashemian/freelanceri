@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت پروفایل فریلنسر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --brand: #4f46e5;
+            --brand2: #7c3aed;
+            --brand3: #a855f7;
+            --border: #e5e7eb;
+            --card: #fff;
+            --text: #333;
+            --muted: #6b7280;
+            --chip: #f3f4f6;
+            --chip-b: #e5e7eb;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --sel: #3c3d3d;
+            --soft: #f7f8fb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+            font-family:"IRANSans","Vazirmatn",Tahoma,sans-serif;
+            
+        }
+
+        body {
+            background-color: #f5f7f9;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            font-family: "IRANSans", "Vazirmatn", Tahoma, sans-serif;
+            
+        }
+        .full-width-container {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background: white;
+        }
+
+        .content-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px 40px;
+        }
+
+        :root {
+            --blue: #003DFF;
+            --yellow: #FFFF00;
+            --text: #fff;
+            --shadow: 0 10px 30px rgba(2, 6, 23, .12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        .full-width-container {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background: white;
+        }
+
+        .content-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px 40px;
+        }
+
+        :root {
+            --blue: #003DFF;
+            --yellow: #FFFF00;
+            --text: #fff;
+            --shadow: 0 10px 30px rgba(2, 6, 23, .12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font: 14px/1.9 "IRANSans", "Vazirmatn", system-ui;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--blue);
+            color: var(--text);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            padding: 10px 16px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cluster {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .25);
+            background: rgba(255, 255, 255, .06);
+            cursor: pointer;
+            color: #fff;
+            transition: background .2s ease, transform .1s ease;
+        }
+
+        .toggle:hover {
+            background: rgba(255, 255, 255, .12);
+        }
+
+        .toggle:active {
+            transform: translateY(1px);
+        }
+
+        .toggle .plus {
+            color: var(--yellow);
+            font-weight: 900;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .icon svg {
+            width: 18px;
+            height: 18px;
+            stroke: #fff;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 900;
+            font-size: 22px;
+            color: #fff;
+        }
+
+        .logo-mark {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: #fff;
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .link {
+            padding: 8px 10px;
+            border-radius: 10px;
+        }
+
+        .link:hover {
+            background: rgba(255, 255, 255, .12);
+        }
+
+        .divider {
+            width: 1px;
+            height: 18px;
+            background: rgba(255, 255, 255, .35);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .25);
+            background: rgba(255, 255, 255, .06);
+            color: #fff;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, .12);
+        }
+
+        .btn .icon svg {
+            width: 18px;
+            height: 18px;
+            stroke: #fff;
+        }
+
+        .panel {
+            position: absolute;
+            top: 58px;
+            right: 16px;
+            width: 320px;
+            max-width: 92vw;
+            background: #fff;
+            color: #0f172a;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            transform-origin: top right;
+            transform: scale(.98);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform .18s ease, opacity .18s ease;
+        }
+
+        .panel[data-side="employer"] {
+            right: 190px;
+        }
+
+        .panel.open {
+            transform: scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .panel h4 {
+            margin: 0;
+            padding: 12px 14px;
+            border-bottom: 1px solid #eef2ff;
+            background: #f8faff;
+            font-size: 14px;
+        }
+
+        .panel a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #0f172a;
+        }
+
+        .panel a:last-child {
+            border-bottom: 0;
+        }
+
+        .panel a:hover {
+            background: #f8fafc;
+        }
+
+        @media (max-width: 640px) {
+            .cluster .label {
+                display: none;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .divider {
+                display: none;
+            }
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        .demo-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 18px;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab {
+            padding: 12px 14px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            color: #111827b0;
+        }
+
+        .tab.active {
+            border-color: var(--brand);
+            color: #111827;
+        }
+
+        .tabpanes > section {
+            display: none;
+        }
+
+        .tabpanes > section.active {
+            display: block;
+        }
+
+        .section {
+            padding: 16px;
+        }
+
+        .profile-creation-form {
+            padding: 20px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+
+        .form-section h3 {
+            font-size: 18px;
+            color: #4f46e5;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            flex: 1;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .btn {
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--brand);
+            color: #fff;
+        }
+
+        .btn-ghost {
+            background: #fff;
+            border: 1px solid var(--border);
+        }
+
+        .btn-success {
+            background: #12b76a;
+            color: #fff;
+        }
+
+        .btn-danger {
+            background: #FF00F9;
+            color: #fff;
+        }
+
+        .btn-sm {
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .input, select, textarea {
+            width: 100%;
+            background: #fff;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px 12px;
+            border-radius: 12px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--chip);
+            border: 1px solid var(--chip-b);
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 13px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        /* Cover */
+        .cover {
+            position: relative;
+            height: 200px;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(120deg, var(--brand), var(--brand2) 50%, var(--brand3));
+        }
+
+        .cover img.bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: .85;
+        }
+
+        .cover .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, .18));
+        }
+
+        .cover .controls {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 2;
+        }
+
+        .avatar {
+            position: absolute;
+            bottom: -44px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+            z-index: 2;
+        }
+
+        .identity {
+            padding: 56px 18px 12px;
+            text-align: center;
+        }
+
+        .identity h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .identity .title {
+            color: #0f172ad9;
+            margin-top: 4px;
+        }
+
+        .identity .loc {
+            color: #475569;
+            margin-top: 2px;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .accordion .group {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .accordion .group h4 {
+            margin: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px;
+            cursor: pointer;
+            background: #f8fafc;
+        }
+
+        .accordion .content {
+            padding: 12px 14px;
+            display: none;
+        }
+
+        .accordion .group.open .content {
+            display: block;
+        }
+
+        .checkline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 10px;
+        }
+
+        .tool-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 10px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .work {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .work .coverPh {
+            aspect-ratio: 16/10;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-weight: 700;
+        }
+
+        .work .meta {
+            padding: 10px 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            background: #111827;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .planbox {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border);
+            padding: 14px;
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .bar {
+            height: 8px;
+            border-radius: 999px;
+            background: #e5e7eb;
+            overflow: hidden;
+        }
+
+        .bar > span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, var(--brand), var(--brand2));
+            width: 0%;
+        }
+
+        /* Uploader */
+        .drop {
+            border: 1.8px dashed var(--border);
+            border-radius: 14px;
+            background: #fafbff;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .drop.drag {
+            border-color: var(--brand);
+        }
+
+        .thumbs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .thumb {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .thumb .ph {
+            aspect-ratio: 16/10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .thumb .meta {
+            font-size: 12px;
+            padding: 6px 8px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Profile image upload */
+        .profile-image-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .image-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid #ebe5eb;
+            cursor: pointer;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .upload-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .image-preview:hover .upload-overlay {
+            opacity: 1;
+        }
+
+        .btn-upload {
+            padding: 10px 20px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn-upload:hover {
+            background: #4338ca;
+        }
+
+        /* Skills input */
+        .skills-input-container {
+            margin-top: 15px;
+        }
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .skill-tag {
+            display: inline-flex;
+            align-items: center;
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .remove-skill {
+            background: none;
+            border: none;
+            color: #3730a3;
+            margin-right: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .skill-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .skill-input-group input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+        }
+
+        .skill-input-group button {
+            padding: 10px 20px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Privacy settings */
+        .privacy-settings {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .privacy-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .privacy-option input {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Form actions */
+        .form-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            padding: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .btn-preview,
+        .btn-create {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-preview {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .btn-preview:hover {
+            background: #c7d2fe;
+        }
+
+        .btn-create {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .btn-create:hover {
+            background: #4338ca;
+        }
+
+        /* Preview modal */
+        .profile-preview-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-preview-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .profile-preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .profile-preview-header h3 {
+            font-size: 20px;
+            color: #4f46e5;
+        }
+
+        .close-preview-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .profile-preview-body {
+            padding: 20px;
+        }
+
+        .profile-preview-footer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .btn-close-preview,
+        .btn-edit-preview {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn-close-preview {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .btn-edit-preview {
+            background: #4f46e5;
+            color: white;
+        }
+
+        /* Success notification */
+        .success-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #22c55e;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        /* Accordion UX (Snapbrand modal) */
+        details.acc {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        details.acc + details.acc {
+            margin-top: 10px;
+        }
+
+        details.acc[open] {
+            border-color: #D8DCE3;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02) inset;
+        }
+
+        details.acc > summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 12px 14px;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        details.acc > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.acc > summary .chev {
+            transition: transform .2s ease;
+        }
+
+        details.acc[open] > summary .chev {
+            transform: rotate(180deg);
+        }
+
+        details.acc .acc-body {
+            padding: 12px 14px 14px;
+            border-top: 1px solid var(--border);
+            max-height: 300px;
+            overflow: auto;
+            scroll-behavior: smooth;
+            position: relative;
+        }
+
+        /* Make the search row stick to top when body scrolls */
+        .acc-body .sticky-row {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            padding-bottom: 8px;
+            margin: -12px -14px 8px;
+            padding: 12px 14px 8px;
+            border-bottom: 1px solid var(--border);
+            z-index: 10;
+            box-shadow: 0 6px 8px rgba(0, 0, 0, .06);
+            border-bottom: 1px solid var(--border);
+            background: #fff;
+        }
+
+        /* App list: dense grid look */
+        .tool-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 8px;
+        }
+
+        .tool-list .tool {
+            border: 1px solid #E5E7EB;
+            padding: 6px 8px;
+            border-radius: 10px;
+            background: #fafafa;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tool-list .tool.active {
+            background: var(--brand-ghost, #F0F6FF);
+            border-color: var(--brand);
+        }
+
+        .row.token-row {
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .token {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #F3F4F6;
+            border: 1px solid #E5E7EB;
+            font-size: 12px;
+        }
+
+        .token .x {
+            cursor: pointer;
+            opacity: .7;
+        }
+
+        .token .x:hover {
+            opacity: 1;
+        }
+
+        /* Inputs tighter inside accordion */
+        .acc-body .input {
+            height: 38px;
+        }
+
+        /* Z-Stack hardening for sticky rows (apps/skills) */
+        .acc-body {
+            position: relative;
+        }
+
+        .acc-body .sticky-row {
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, .08);
+        }
+
+        /* Make scroll content stay under sticky */
+        .acc-body #wSkillsAcc,
+        .acc-body #wApps,
+        .acc-body .tool-list,
+        .acc-body #wSkillTok,
+        .acc-body #wAppTok {
+            position: relative;
+            z-index: 0;
+        }
+
+        /* Accordion layout: fixed head + scroll body */
+        details.acc .acc-body {
+            max-height: 320px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+        }
+
+        details.acc .acc-head {
+            flex: 0 0 auto;
+            padding: 12px 14px 8px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: #fff;
+        }
+
+        details.acc .acc-scroll {
+            flex: 1 1 auto;
+            overflow: auto;
+            padding: 12px 14px;
+            scroll-behavior: smooth;
+        }
+
+        /* keep tokens visible, outside scroll */
+        details.acc .token-row {
+            padding: 8px 14px 12px;
+        }
+
+        /* Flex scroll hardening */
+        details.acc .acc-body {
+            max-height: 340px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        details.acc .acc-scroll {
+            flex: 1 1 auto;
+            max-height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            min-height: 0;
+        }
+
+        :root {
+            --blue: #003DFF;
+            --white: #ffffff;
+            --max: 1200px;
+        }
+
+        body {
+            margin: 0;
+            font-family: "IRANSans", "Vazirmatn", Tahoma, sans-serif;
+        }
+
+        footer.sb {
+            background: var(--blue);
+            color: var(--white);
+        }
+
+        .sb .wrap {
+            max-width: var(--max);
+            margin: auto;
+            padding: 22px 16px;
+        }
+
+        .sb .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .sb .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 900;
+        }
+
+        .sb .logo-b {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: #fff;
+        }
+
+        .sb .soc {
+            display: flex;
+            gap: 14px;
+        }
+
+        .sb .icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+            stroke: none;
+        }
+
+        .sb .icon:hover {
+            opacity: .9;
+            transform: translateY(-1px);
+            transition: all .15s ease;
+        }
+
+        .sb .cols {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            padding: 18px 0;
+        }
+
+        .sb .col h4 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .sb .col a {
+            display: block;
+            color: #fff;
+            padding: 6px 0;
+            font-weight: 500;
+            text-decoration: none;
+            opacity: .9;
+        }
+
+        .sb .col a:hover {
+            opacity: 1;
+            text-decoration: underline;
+            text-decoration-color: #fff;
+        }
+
+        .sb .enamad {
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-end;
+        }
+
+        .sb .enamad img {
+            height: 140px;
+            width: auto;
+            background: #fff;
+            border-radius: 10px;
+            padding: 6px;
+            display: block;
+        }
+
+        .sb .bottom {
+            text-align: center;
+            padding-top: 8px;
+            font-size: 13.5px;
+            opacity: .95;
+        }
+
+        @media (max-width: 900px) {
+            .sb .cols {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 620px) {
+            .sb .top {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .sb .cols {
+                grid-template-columns: 1fr;
+            }
+
+            .sb .enamad {
+                justify-content: flex-start;
+            }
+        }
+
+        /* Mobile tweak */
+        @media (max-width: 576px) {
+            details.acc .acc-body {
+                max-height: 280px;
+            }
+        }
+
+        /* Accordion viewport-aware sizing & robust scrolling */
+        details.acc .acc-body {
+            max-height: min(48vh, 420px);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        details.acc .acc-scroll {
+            flex: 1 1 auto;
+            min-height: 0;
+            max-height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+
+        /* Allow column to shrink inside split grid/flex */
+        .split > div {
+            min-height: 0;
+        }
+
+        /* Token row padding tweak to avoid overlapping rounded corners */
+        details.acc .token-row {
+            padding: 10px 14px 12px;
+        }
+
+        /* Force visible inner scroll + ancestor shrink fixes */
+        dialog {
+            overscroll-behavior: contain;
+        }
+
+        dialog .grid {
+            min-height: 0;
+        }
+
+        .split {
+            min-height: 0;
+        }
+
+        .split > div {
+            min-height: 0;
+        }
+
+        details.acc {
+            min-height: 0;
+        }
+
+        details.acc .acc-body {
+            min-height: 0;
+            flex: 1 1 auto;
+        }
+
+        details.acc .acc-scroll {
+            height: 320px;
+            max-height: 48vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (max-width: 576px) {
+            details.acc .acc-scroll {
+                height: 260px;
+                max-height: 56vh;
+            }
+        }
+
+        /* Ensure last items not hidden at bottom */
+        details.acc .acc-scroll {
+            padding-bottom: 64px;
+            scrollbar-gutter: stable both-edges;
+            overscroll-behavior: contain;
+        }
+
+        /* Optional: subtle fade at the very bottom to show end-of-list */
+        details.acc .acc-scroll::after {
+            content: "";
+            position: sticky;
+            bottom: -1px;
+            display: block;
+            height: 10px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(0, 0, 0, 0.04));
+            pointer-events: none;
+        }
+
+        /* Apps: single-column layout + bottom sticky indicator */
+        #appsAcc .tool-list {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 8px !important;
+        }
+
+        #appsAcc .tool-list .tool {
+            width: 100%;
+            text-align: right;
+        }
+
+        /* Bottom sticky "end" indicator like skills */
+        #appsAcc .acc-scroll {
+            position: relative;
+        }
+
+        #appsAcc .acc-scroll::after {
+            content: "◄ پایان لیست اپلیکیشن‌ها ►";
+            position: sticky;
+            bottom: 0;
+            display: block;
+            text-align: center;
+            padding: 10px 0 6px;
+            font-size: 12px;
+            color: #6b7280;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 55%);
+            pointer-events: none;
+        }
+
+        /* Snapbrand – UI polish for profile accordions (patch v1) */
+        .accordion .group {
+            border-color: #e9ecf2;
+            background: #fff;
+        }
+
+        .accordion .group h4 {
+            background: #fff;
+            padding: 14px 16px;
+            font-weight: 700;
+            border-bottom: 1px solid #eef1f6;
+        }
+
+        .accordion .group h4:hover {
+            background: #fafbff;
+        }
+
+        /* ردیف‌های گزینه‌ها مرتب‌تر و کم‌حجم‌تر */
+        .checkline {
+            border: 1px solid #eceff5;
+            background: #fff;
+            transition: all .15s ease;
+            font-size: 14px;
+        }
+
+        .checkline:hover {
+            background: #f8fafc;
+        }
+
+        /* حالت انتخاب‌شده: خاکستری تیره (#3c3d3d) با متن سفید */
+        .checkline:has(input:checked) {
+            background: var(--sel);
+            color: #fff;
+            border-color: var(--sel);
+        }
+
+        .checkline:has(input:checked) span {
+            color: #fff;
+        }
+
+        .checkline input {
+            accent-color: var(--sel);
+        }
+
+        /* چیپ‌های انتخاب‌شده (توکن‌ها) */
+        #skillTokens .chip,
+        #appTokens .chip,
+        #wSkillTok .chip,
+        #wAppTok .chip {
+            background: var(--sel);
+            color: #fff;
+            border-color: var(--sel);
+        }
+
+        /* لیست اپ‌ها اگر کلاس active/selected گرفت */
+        .tool-list .tool.active,
+        .tool-list .tool.selected {
+            background: var(--sel) !important;
+            border-color: var(--sel) !important;
+            color: #fff !important;
+        }
+
+        /* فاصله‌های ظریف‌تر برای حس مینیمال */
+        .acc-body .input {
+            height: 40px;
+        }
+
+        .row.token-row {
+            gap: 8px;
+        }
+
+        /* ROBUST FIX (container-agnostic) - Only affect chips whose input has class="status" */
+        .chip:hover {
+            background: #f3f4f6;
+            border-color: #e5e7eb;
+        }
+
+        .chip:has(input.status:checked) {
+            background: #3c3d3d !important;
+            color: #fff !important;
+            border-color: #3c3d3d !important;
+        }
+
+        .chip:has(input.status:checked) span {
+            color: #fff !important;
+        }
+
+        .chip:has(input.status:checked) input {
+            accent-color: #3c3d3d !important;
+        }
+
+        /* Tokens (both our painter #statusTokens .token and any .token.status) */
+        #statusTokens .token, .token.status {
+            background: #3c3d3d !important;
+            border: 1px solid #3c3d3d !important;
+            color: #fff !important;
+        }
+
+        /* PATCH: وضعیت همکاری مثل مهارت/اپلیکیشن (چیپ + توکن) */
+        .chip:has(input.status:checked) {
+            background: #3c3d3d !important;
+            color: #fff !important;
+            border-color: #3c3d3d !important;
+        }
+
+        .chip:has(input.status:checked) span {
+            color: #fff !important;
+        }
+
+        .chip:has(input.status:checked) input {
+            accent-color: #3c3d3d !important;
+        }
+
+        /* توکن‌های پایینِ وضعیت همکاری هم تیره بمانند */
+        #statusTokens .chip {
+            background: #3c3d3d !important;
+            color: #fff !important;
+            border: 1px solid #3c3d3d !important;
+        }
+        /* END PATCH */
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .working-day-edit {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="full-width-container">
+    <div class="container">
+        <header>
+            <div class="navbar">
+                <div class="cluster">
+                    <div class="toggle" id="tFreelancer" aria-expanded="false" aria-controls="pFreelancer">
+                        <span class="icon" aria-hidden="true">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                                <path d="M8 20h8M12 16v4"></path>
+                            </svg>
+                        </span>
+                        <span class="label">فریلنسر هستم</span>
+                        <span class="plus">+</span>
+                    </div>
+                    <div class="toggle" id="tEmployer" aria-expanded="false" aria-controls="pEmployer">
+                        <span class="icon" aria-hidden="true">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                                <path d="M9 6V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1"></path>
+                                <rect x="3" y="7" width="18" height="12" rx="2"></rect>
+                                <path d="M3 12h18"></path>
+                            </svg>
+                        </span>
+                        <span class="label">کارفرما هستم</span>
+                        <span class="plus">+</span>
+                    </div>
+                    <nav class="panel" id="pFreelancer">
+                        <h4>فریلنسر — شروع سریع</h4>
+                        <a href="#f-guide">راهنمای شروع برای فریلنسر</a>
+                        <a href="#f-plans">پلن‌های همکاری</a>
+                    </nav>
+                    <nav class="panel" id="pEmployer" data-side="employer">
+                        <h4>کارفرما — شروع سریع</h4>
+                        <a href="#e-guide">راهنمای شروع برای کارفرما</a>
+                        <a href="#e-plans">پلن‌های همکاری</a>
+                    </nav>
+                </div>
+
+                <a class="logo" href="#home"><img src="./assets/img/logo png 2_103307.png" alt=""></a>
+
+                <div class="navlinks">
+                    <a class="link" href="#home">خانه</a>
+                    <a class="link" href="#store">فروشگاه</a>
+                    <span class="divider"></span>
+                    <a class="btn" href="#signup">ثبت‌نام</a>
+                    <a class="btn" href="#login">
+                        <span class="icon" aria-hidden="true">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                                <circle cx="12" cy="8" r="4"></circle>
+                                <path d="M4 20c2-4 6-6 8-6s6 2 8 6"></path>
+                            </svg>
+                        </span>
+                        <span>ورود</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+        
+        <div class="form-section">
+            <h3>عکس پروفایل</h3>
+            <div class="profile-image-upload">
+                <div class="image-preview">
+                    <img id="imagePreview" src="https://via.placeholder.com/150/4f46e5/ffffff?text=عکس+پروفایل" alt="پیش‌نمایش">
+                    <div class="upload-overlay">
+                        <i class="fas fa-camera"></i>
+                        <span>انتخاب عکس</span>
+                    </div>
+                </div>
+                <input type="file" id="profileImageInput" accept="image/*" style="display: none;">
+                <button type="button" class="btn-upload" onclick="document.getElementById('profileImageInput').click()">
+                    انتخاب عکس جدید
+                </button>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="profile">پروفایل</div>
+            <div class="tab" data-tab="portfolio">نمونه‌کارها</div>
+            <div class="tab" data-tab="products">محصولات من</div>
+            <div class="tab" data-tab="plan">پلن فعال</div>
+        </div>
+        
+        <div class="tabpanes">
+            <section id="profile" class="active">
+                <!-- Profile Creation Form -->
+                <div class="profile-creation-form">
+                    <form id="freelancerProfileForm">
+                        <div class="form-section">
+                            <h3>اطلاعات شخصی</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fullName">نام و نام خانوادگی *</label>
+                                    <input type="text" id="fullName" name="fullName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="username">عنوان شغلی *</label>
+                                    <input type="text" id="username" name="username" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="bio">درباره من *</label>
+                                <textarea id="bio" name="bio" placeholder="درباره خود و تخصص‌هایتان بنویسید..." required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="row" style="justify-content:space-between">
+                                <h3 style="margin:0">مهارت‌ها (دسته‌بندی)</h3>
+                                <input class="input" id="skillSearch" placeholder="جستجو در مهارت‌ها…" style="max-width:280px">
+                            </div>
+                            <div class="accordion" id="skillsAcc">
+                                <div class="group open">
+                                    <h4><span>طراحی گرافیک</span><span>▾</span></h4>
+                                    <div class="content">
+                                        <label class="checkline"><input type="checkbox" data-val="لوگو و هویت"> <span>لوگو و هویت</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="پست و استوری"> <span>پست و استوری</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="بنر تبلیغاتی"> <span>بنر تبلیغاتی</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="کاتالوگ/کارت"> <span>کاتالوگ/کارت</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="کاور"> <span>کاور</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="بسته‌بندی"> <span>بسته‌بندی</span></label>
+                                    </div>
+                                </div>
+                                <div class="group">
+                                    <h4><span>تصویرسازی و هنر دیجital</span><span>▾</span></h4>
+                                    <div class="content">
+                                        <label class="checkline"><input type="checkbox" data-val="کتاب کودک"> <span>کتاب کودک</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="فانتزی/رئال"> <span>فانتزی/رئال</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="کاراکتر/کانسپت"> <span>کاراکتر/کانسپت</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="NFT"> <span>NFT</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="تبلیغاتی"> <span>تبلیغاتی</span></label>
+                                    </div>
+                                </div>
+                                <div class="group">
+                                    <h4><span>ویدیو/موشن/انیمیشن</span><span>▾</span></h4>
+                                    <div class="content">
+                                        <label class="checkline"><input type="checkbox" data-val="تدوین"> <span>تدوین</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="ریلز/کلیپ"> <span>ریلز/کلیپ</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="موشن‌گرافی"> <span>موشن‌گرافی</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="انیمیشن 2D/3D"> <span>انیمیشن 2D/3D</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="استاپ موشن"> <span>استاپ موشن</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="آموزشی"> <span>آموزشی</span></label>
+                                    </div>
+                                </div>
+                                <div class="group">
+                                    <h4><span>صدا و موسیقی</span><span>▾</span></h4>
+                                    <div class="content">
+                                        <label class="checkline"><input type="checkbox" data-val="نریشن/دوبله"> <span>نریشن/دوبله</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="میکس صدا"> <span>میکس صدا</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="موسیقی اختصاصی"> <span>موسیقی اختصاصی</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="افکت صوتی"> <span>افکت صوتی</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="پادکست"> <span>پادکست</span></label>
+                                    </div>
+                                </div>
+                                <div class="group">
+                                    <h4><span>کپی‌رایتینگ</span><span>▾</span></h4>
+                                    <div class="content">
+                                        <label class="checkline"><input type="checkbox" data-val="برندینگ/کمپین"> <span>برندینگ/کمپین</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="اسکریپت ویدیو"> <span>اسکریپت ویدیو</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="متن وب/لندینگ"> <span>متن وب/لندینگ</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="شعار تبلیغاتی"> <span>شعار تبلیغاتی</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="ترجمه/بازنویسی"> <span>ترجمه/بازنویسی</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="ویراستاری"> <span>ویراستاری</span></label>
+                                    </div>
+                                </div>
+                                <div class="group">
+                                    <h4><span>مدیریت شبکه‌های اجتماعی و تولید محتوا</span><span>▾</span></h4>
+                                    <div class="content">
+                                        <label class="checkline"><input type="checkbox" data-val="محتوای متنی"> <span>محتوای متنی</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="محتوای بصری/ویدئویی"> <span>محتوای بصری/ویدئویی</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="مدیریت صفحات"> <span>مدیریت صفحات</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="تعامل/کمپین"> <span>تعامل/کمپین</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="رشد/اینفلوئنسر"> <span>رشد/اینفلوئنسر</span></label>
+                                    </div>
+                                </div>
+                                <div class="group">
+                                    <h4><span>طراحی و توسعه وب‌سایت</span><span>▾</span></h4>
+                                    <div class="content">
+                                        <label class="checkline"><input type="checkbox" data-val="وردپرس"> <span>وردپرس</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="Webflow/Wix"> <span>Webflow/Wix</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="UI/UX"> <span>UI/UX</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="فروشگاه"> <span>فروشگاه</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="لندینگ‌پیج"> <span>لندینگ‌پیج</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="پشتیبانی"> <span>پشتیبانی</span></label>
+                                    </div>
+                                </div>
+                                <div class="group">
+                                    <h4><span>برنامه‌نویسی و توسعه نرم‌افزار</span><span>▾</span></h4>
+                                    <div class="content">
+                                        <label class="checkline"><input type="checkbox" data-val="وب فرانت/بک"> <span>وب فرانت/بک</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="موبایل"> <span>موبایل</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="ربات/اتوماسیون"> <span>ربات/اتوماسیون</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="اپلیکیشن"> <span>اپلیکیشن</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="API/یکپارچه‌سازی"> <span>API/یکپارچه‌سازی</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="دیتابیس"> <span>دیتابیس</span></label>
+                                    </div>
+                                </div>
+                                <div class="group">
+                                    <h4><span>هوش مصنوعی و علم داده</span><span>▾</span></h4>
+                                    <div class="content">
+                                        <label class="checkline"><input type="checkbox" data-val="ML"> <span>ML</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="CV"> <span>CV</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="NLP"> <span>NLP</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="تحلیل/مصورسازی"> <span>تحلیل/مصورسازی</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="مدل‌های پیش‌بینی"> <span>مدل‌های پیش‌بینی</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="LLM/ChatGPT"> <span>LLM/ChatGPT</span></label>
+                                    </div>
+                                </div>
+                                <div class="group">
+                                    <h4><span>سئو و بازاریابی دیجیتال</span><span>▾</span></h4>
+                                    <div class="content">
+                                        <label class="checkline"><input type="checkbox" data-val="سئوی تکنیکال"> <span>سئوی تکنیکال</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="سئوی محتوا"> <span>سئوی محتوا</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="Google Ads"> <span>Google Ads</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="تبلیغات اینستاگرام"> <span>تبلیغات اینستاگرام</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="ایمیل مارکتینگ"> <span>ایمیل مارکتینگ</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="اتوماسیون"> <span> اتوماسیون</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="CRO"> <span>CRO</span></label>
+                                    </div>
+                                </div>
+                                <div class="group">
+                                    <h4><span>عکاسی</span><span>▾</span></h4>
+                                    <div class="content">
+                                        <label class="checkline"><input type="checkbox" data-val="محصول"> <span>محصول</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="تبلیغاتی"> <span>تبلیغاتی</span></label>
+                                        <label class="checkline"><input type="checkbox" data-val="پرسونال"> <span>پرسونال</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="skills-input-container">
+                                <div class="skills-tags" id="skillsTags"></div>
+                                <div class="skill-input-group">
+                                    <input type="text" id="skillInput" placeholder="مهارت جدید اضافه کنید...">
+                                    <button type="button" id="addSkillBtn">افزودن</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>اطلاعات تماس</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone">شماره تلفن *</label>
+                                    <input type="tel" id="phone" name="phone" placeholder="+98 912 123 4567">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">ایمیل *</label>
+                                    <input type="email" id="email" name="email" placeholder="example@email.com">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="telegram">تلگرام *</label>
+                                    <input type="text" id="telegram" name="telegram" placeholder="@username">
+                                </div>
+                                <div class="form-group">
+                                    <label for="whatsapp">واتساپ *</label>
+                                    <input type="tel" id="whatsapp" name="whatsapp" placeholder="+98 912 123 4567">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="linkedin">لینکدین *</label>
+                                <input type="url" id="linkedin" name="linkedin" placeholder="linkedin.com/in/username">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>تنظیمات حریم خصوصی</h3>
+                            <div class="privacy-settings">
+                                <div class="privacy-option">
+                                    <input type="checkbox" id="showContactInfo" checked>
+                                    <label for="showContactInfo">نمایش اطلاعات تماس *</label>
+                                </div>
+                                <div class="privacy-option">
+                                    <input type="checkbox" id="showWorkingHours" checked>
+                                    <label for="showWorkingHours">نمایش ساعات کاری *</label>
+                                </div>
+                                <div class="privacy-option">
+                                    <input type="checkbox" id="showOnlineStatus" checked>
+                                    <label for="showOnlineStatus">نمایش وضعیت آنلاین</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-preview" onclick="previewProfile()">پیش‌نمایش پروفایل</button>
+                            <button type="submit" class="btn-create">ایجاد پروفایل</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            
+            <section id="portfolio">
+                <div class="section">
+                    <h2>نمونه‌کارها</h2>
+                    <p>در این بخش می‌توانید نمونه‌کارهای خود را مدیریت کنید.</p>
+                    <div class="gallery">
+                        <div class="work">
+                            <div class="coverPh">تصویر نمونه‌کار</div>
+                            <div class="meta">
+                                <h4>عنوان نمونه‌کار</h4>
+                                <p>توضیح کوتاه</p>
+                            </div>
+                        </div>
+                        <div class="work">
+                            <div class="coverPh">تصویر نمونه‌کار</div>
+                            <div class="meta">
+                                <h4>عنوان نمونه‌کار</h4>
+                                <p>توضیح کوتاه</p>
+                            </div>
+                        </div>
+                        <div class="work">
+                            <div class="coverPh">+ افزودن نمونه‌کار جدید</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="products">
+                <div class="section">
+                    <h2>محصولات من</h2>
+                    <p>در این بخش می‌توانید محصولات خود را مدیریت کنید.</p>
+                    <div class="gallery">
+                        <div class="work">
+                            <div class="coverPh">تصویر محصول</div>
+                            <div class="meta">
+                                <h4>عنوان محصول</h4>
+                                <p>قیمت: 100,000 تومان</p>
+                            </div>
+                        </div>
+                        <div class="work">
+                            <div class="coverPh">تصویر محصول</div>
+                            <div class="meta">
+                                <h4>عنوان محصول</h4>
+                                <p>قیمت: 150,000 تومان</p>
+                            </div>
+                        </div>
+                        <div class="work">
+                            <div class="coverPh">+ افزودن محصول جدید</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="plan">
+                <div class="section">
+                    <h2>پلن فعال</h2>
+                    <div class="planbox">
+                        <div>
+                            <h3>پلن حرفه‌ای</h3>
+                            <p>ماهانه - 99,000 تومان</p>
+                        </div>
+                        <div>
+                            <p>اعتبار تا: ۱۴۰۳/۰۵/۱۵</p>
+                            <div class="bar"><span style="width: 65%"></span></div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <h3>امکانات پلن فعلی:</h3>
+                        <ul>
+                            <li>۵ نمونه‌کار فعال</li>
+                            <li>۳ محصول در فروشگاه</li>
+                            <li>نمایش در صفحه اول</li>
+                            <li>پشتیبانی ۲۴ ساعته</li>
+                        </ul>
+                    </div>
+                    <button class="btn-primary" style="margin-top: 20px;">ارتقاء پلن</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Profile Preview Modal -->
+        <div id="profilePreviewModal" class="profile-preview-modal">
+            <div class="profile-preview-content">
+                <div class="profile-preview-header">
+                    <h3>پیش‌نمایش پروفایل</h3>
+                    <button class="close-preview-modal">&times;</button>
+                </div>
+                <div class="profile-preview-body" id="profilePreviewBody">
+                    <!-- Profile preview content will be inserted here -->
+                </div>
+                <div class="profile-preview-footer">
+                    <button type="button" class="btn-close-preview" onclick="closePreviewModal()">بستن</button>
+                    <button type="button" class="btn-edit-preview" onclick="editFromPreview()">ویرایش</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <footer class="sb">
+        <div class="wrap">
+            <!-- Top -->
+            <div class="top">
+                <div class="logo" aria-label="Snapbrand">
+                    <span class="logo-b"></span>
+                    <span>اسنپ‌برند</span>
+                </div>
+                <div class="soc">
+                    <!-- Instagram -->
+                    <a class="icon" href="#" title="Instagram" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 
+                            5-5V7c0-2.76-2.24-5-5-5H7zm10 2c1.66 0 3 1.34 
+                            3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 
+                            1.34-3 3-3h10zm-5 3a5 5 0 100 10 5 5 0 000-10zm0 
+                            2a3 3 0 110 6 3 3 0 010-6zm4.5-2a1.5 1.5 0 11-.001 3.001A1.5 
+                            1.5 0 0116.5 7z"/>
+                        </svg>
+                    </a>
+                    <!-- LinkedIn -->
+                    <a class="icon" href="#" title="LinkedIn" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 110 3.5a2.5 2.5 0 014.98 0zM.5 8.5h4.9V24H.5zM8 
+                        8.5h4.7v2.2h.08c.65-1.2 2.24-2.5 4.6-2.5 4.9 0 5.8 3.3 5.8 7.7V24h-4.9v-7.7c0-1.9-.02-4.2-2.5-4.2s-2.9 
+                        2-2.9 4.1V24H8z"/></svg>
+                    </a>
+                    <!-- Telegram -->
+                    <a class="icon" href="#" title="Telegram" aria-label="Telegram">
+                        <svg viewBox="0 0 24 24"><path d="M9.04 15.46l-.37 5.23c.53 0 .76-.23 1.04-.5l2.5-2.4 
+                        5.18 3.79c.95.52 1.63.25 1.89-.88l3.43-16.09h.01c.3-1.43-.52-1.99-1.45-1.64L1.38 
+                        9.24c-1.37.53-1.35 1.3-.24 1.65l5.97 1.86L19.4 5.86c.59-.39 
+                        1.13-.18.69.21"/></svg>
+                    </a>
+                    <!-- WhatsApp (اصلاح‌شده کامل با گوشی داخلی) -->
+                    <a class="icon" href="#" title="WhatsApp" aria-label="WhatsApp">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.16 
+                            5.317 5.477 0 12.057 0c3.226-.001 6.251 1.254 8.52 
+                            3.521a11.86 11.86 0 0 1 3.481 8.436c-.003 6.627-5.383 
+                            12.001-12.01 12.001-2.042-.001-4.035-.521-5.788-1.507L.057 
+                            24zm6.597-3.807c1.676.995 3.276 1.591 5.392 
+                            1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 
+                            0-9.887 4.434-9.889 9.885a9.842 9.842 0 0 0 1.599 
+                            5.29l-.999 3.648 3.889-1.638z"/>
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.967-.94 
+                            1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.173.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.009-.372-.011-.571-.011-.198 
+                            0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 
+                            1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Middle -->
+            <div class="cols">
+                <div class="col">
+                    <h4>فریلنسر</h4>
+                    <a href="#">راهنمای شروع برای فریلنسر</a>
+                    <a href="#">پروفایل کاربری فریلنسر</a>
+                    <a href="#">پلن‌های همکاری برای فریلنسر</a>
+                    <a href="#">کافه فریلنسر</a>
+                </div>
+                <div class="col">
+                    <h4>کارفرما</h4>
+                    <a href="#">راهنمای شروع برای کارفرما</a>
+                    <a href="#">پروفایل کاربری کارفرما</a>
+                    <a href="#">پلن‌های همکاری برای کارفرما</a>
+                </div>
+                <div class="col">
+                    <h4>دسترسی سریع</h4>
+                    <a href="#">خانه</a>
+                    <a href="#">فروشگاه</a>
+                    <a href="#">درباره ما</a>
+                    <a href="#">تماس با ما</a>
+                </div>
+                <div class="col enamad">
+                    <h4>نماد اعتماد</h4>
+                    <a href="#"><img src="https://via.placeholder.com/140x140/ffffff/000000?text=ENAMAD" alt="اینماد"></a>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="bottom">کلیه حقوق این سایت متعلق به اسنپ‌برند می‌باشد</div>
+        </div>
+    </footer>
+
+    <script>
+        // Helper functions
+        function qs(selector) { return document.querySelector(selector); }
+        function qsa(selector) { return document.querySelectorAll(selector); }
+        
+        // Navigation functionality
+        function setupToggle(tId, pId) {
+            const t = document.getElementById(tId), p = document.getElementById(pId);
+            t.addEventListener('click', () => {
+                const open = p.classList.contains('open');
+                document.querySelectorAll('.panel').forEach(x => x.classList.remove('open'));
+                document.querySelectorAll('.toggle').forEach(x => x.setAttribute('aria-expanded', 'false'));
+                if (!open) { p.classList.add('open'); t.setAttribute('aria-expanded', 'true'); }
+            });
+        }
+
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.panel') && !e.target.closest('.toggle')) {
+                document.querySelectorAll('.panel').forEach(x => x.classList.remove('open'));
+                document.querySelectorAll('.toggle').forEach(x => x.setAttribute('aria-expanded', 'false'));
+            }
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === "Escape") {
+                document.querySelectorAll('.panel').forEach(x => x.classList.remove('open'));
+                document.querySelectorAll('.toggle').forEach(x => x.setAttribute('aria-expanded', 'false'));
+            }
+        });
+
+        // Tabs
+        qsa('.tab').forEach(t => t.onclick = () => {
+            qsa('.tab').forEach(x => x.classList.remove('active')); 
+            t.classList.add('active');
+            qsa('.tabpanes > section').forEach(s => s.classList.remove('active')); 
+            qs('#' + t.dataset.tab).classList.add('active');
+        });
+
+        // Profile creation functionality
+        const profileImageInput = document.getElementById('profileImageInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const skillInput = document.getElementById('skillInput');
+        const addSkillBtn = document.getElementById('addSkillBtn');
+        const skillsTags = document.getElementById('skillsTags');
+        const profilePreviewModal = document.getElementById('profilePreviewModal');
+        const closePreviewModalBtn = document.querySelector('.close-preview-modal');
+
+        // Handle profile image upload
+        profileImageInput.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    imagePreview.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Add new skill
+        addSkillBtn.addEventListener('click', function () {
+            const skillText = skillInput.value.trim();
+            if (skillText) {
+                addSkillTag(skillText);
+                skillInput.value = '';
+            }
+        });
+
+        skillInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addSkillBtn.click();
+            }
+        });
+
+        function addSkillTag(skillText) {
+            const skillTag = document.createElement('span');
+            skillTag.className = 'skill-tag';
+            skillTag.innerHTML = `${skillText} <button type="button" class="remove-skill">&times;</button>`;
+
+            skillTag.querySelector('.remove-skill').addEventListener('click', function () {
+                skillTag.remove();
+            });
+
+            skillsTags.appendChild(skillTag);
+        }
+
+        // Remove skill tags
+        skillsTags.addEventListener('click', function (e) {
+            if (e.target.classList.contains('remove-skill')) {
+                e.target.parentElement.remove();
+            }
+        });
+
+        // Preview profile
+        function previewProfile() {
+            const formData = getFormData();
+            const previewHTML = generateProfilePreview(formData);
+            document.getElementById('profilePreviewBody').innerHTML = previewHTML;
+            profilePreviewModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePreviewModal() {
+            profilePreviewModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function editFromPreview() {
+            closePreviewModal();
+            document.querySelector('.profile-creation-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        closePreviewModalBtn.addEventListener('click', closePreviewModal);
+
+        // Close modal when clicking outside
+        profilePreviewModal.addEventListener('click', function (e) {
+            if (e.target === profilePreviewModal) {
+                closePreviewModal();
+            }
+        });
+
+        // Get form data
+        function getFormData() {
+            const skills = Array.from(document.querySelectorAll('#skillsTags .skill-tag'))
+                .map(tag => tag.textContent.replace('×', '').trim());
+
+            return {
+                fullName: document.getElementById('fullName').value || 'نام کاربری',
+                username: document.getElementById('username').value || 'username',
+                jobTitle: document.getElementById('jobTitle')?.value || 'عنوان شغلی',
+                bio: document.getElementById('bio').value || 'درباره من: توضیح کوتاه درباره تخصص و تجربه',
+                profileImage: imagePreview.src,
+                skills: skills,
+                phone: document.getElementById('phone').value || '+98 912 123 4567',
+                email: document.getElementById('email').value || 'freelancer@example.com',
+                telegram: document.getElementById('telegram').value || '@freelancer_username',
+                whatsapp: document.getElementById('whatsapp').value || '+98 912 123 4567',
+                linkedin: document.getElementById('linkedin').value || 'linkedin.com/in/freelancer'
+            };
+        }
+
+        // Generate profile preview HTML
+        function generateProfilePreview(data) {
+            return `
+                <div class="profile-preview">
+                    <div class="profile-header">
+                        <div class="profile-image-container">
+                            <img src="${data.profileImage}" alt="عکس پروفایل" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover;">
+                        </div>
+                        <div class="profile-info">
+                            <h2>${data.fullName}</h2>
+                            <p>${data.jobTitle}</p>
+                            <p>${data.bio}</p>
+                            <div class="profile-actions">
+                                <button class="btn-follow" style="padding: 8px 16px; background: #4f46e5; color: white; border: none; border-radius: 6px; margin: 5px;">دنبال کردن</button>
+                                <button class="btn-contact" style="padding: 8px 16px; background: #e0e7ff; color: #3730a3; border: none; border-radius: 6px; margin: 5px;">اطلاعات تماس</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats" style="display: flex; justify-content: space-around; margin: 20px 0; padding: 15px; background: #f9fafb; border-radius: 8px;">
+                        <div>وضعیت اشتراک: فعال</div>
+                        <div>آیتم‌ها: ۰</div>
+                        <div>بازدیدها: ۰</div>
+                        <div>لایک‌ها: ۰</div>
+                    </div>
+
+                    <div class="skills" style="margin: 20px 0;">
+                        <h3>مهارت‌ها:</h3>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+                            ${data.skills.map(skill => `<span style="background: #e0e7ff; color: #3730a3; padding: 6px 12px; border-radius: 20px;">${skill}</span>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="contact-info" style="margin: 20px 0;">
+                        <h3>اطلاعات تماس:</h3>
+                        <p>تلفن: ${data.phone}</p>
+                        <p>ایمیل: ${data.email}</p>
+                        <p>تلگرام: ${data.telegram}</p>
+                        <p>واتساپ: ${data.whatsapp}</p>
+                        <p>لینکدین: ${data.linkedin}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Handle form submission
+        document.getElementById('freelancerProfileForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const formData = getFormData();
+
+            // Validate required fields
+            if (!formData.fullName || !formData.username || !formData.bio) {
+                alert('لطفاً تمام فیلدهای اجباری را پر کنید');
+                return;
+            }
+
+            // Save profile data to localStorage
+            const profiles = JSON.parse(localStorage.getItem('freelancerProfiles') || '[]');
+            const newProfile = {
+                id: Date.now().toString(),
+                name: formData.fullName,
+                title: formData.username,
+                about: formData.bio,
+                avatar: formData.profileImage,
+                skills: formData.skills,
+                contactInfo: {
+                    phone: formData.phone,
+                    email: formData.email,
+                    telegram: formData.telegram,
+                    whatsapp: formData.whatsapp,
+                    linkedin: formData.linkedin
+                },
+                isPublished: true,
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+
+            profiles.push(newProfile);
+            localStorage.setItem('freelancerProfiles', JSON.stringify(profiles));
+
+            // Show success message
+            showSuccessMessage('پروفایل شما با موفقیت ایجاد و منتشر شد!');
+
+            // Redirect to freelancers management page after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'modiriat-freelancers.html';
+            }, 2000);
+        });
+
+        function showSuccessMessage(message) {
+            const notification = document.createElement('div');
+            notification.className = 'success-notification';
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #22c55e;
+                color: white;
+                padding: 16px 24px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 3000;
+                animation: slideIn 0.3s ease;
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Accordion functionality
+        document.querySelectorAll('.accordion .group h4').forEach(header => {
+            header.addEventListener('click', () => {
+                const group = header.parentElement;
+                group.classList.toggle('open');
+            });
+        });
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize toggles
+        setupToggle('tFreelancer', 'pFreelancer');
+        setupToggle('tEmployer', 'pEmployer');
+    </script>
+</body>
+</html>
