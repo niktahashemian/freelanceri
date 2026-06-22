@@ -116,6 +116,7 @@
             gap: 10px;
             align-items: center;
             justify-content: flex-end;
+            color: white;
         }
 
         .link {
@@ -483,7 +484,7 @@
         .sb .enamad img {
             height: 140px;
             width: auto;
-            background: #fff;
+            
             border-radius: 10px;
             padding: 6px;
             display: block;

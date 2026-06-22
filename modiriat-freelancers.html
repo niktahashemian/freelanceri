@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>فریلنسرها - پنل کارفرما</title>
+    <title>فریلنسرها </title>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="./assets/css/modiriat-freelancer.css">
@@ -20,6 +20,7 @@
                             <path d="M8 20h8M12 16v4"></path>
                         </svg>
                     </span>
+                    
                     <span class="label">فریلنسر هستم</span>
                     <span class="plus">+</span>
                 </div>
@@ -38,13 +39,16 @@
                     <h4>فریلنسر — شروع سریع</h4>
                     
                     <a href="./rahnamafreelancer.html">راهنمای شروع برای فریلنسر</a>
-                    <a href="./porofile-frieelancer.html">ایجاد پروفایل فریلنسر</a>
+                    <a href="./plan.html">پلن‌ فریلنسر</a>
+
                     <a href="./plan.html">پلن‌های همکاری</a>
                 </nav>
                 <nav class="panel" id="pEmployer" data-side="employer">
                     <h4>کارفرما — شروع سریع</h4>
                     <a href="./rahnamakarfarma.html">راهنمای شروع برای کارفرما</a>
-                    <a href="./modiriat-freelancers.html">مشاهده فریلنسرها</a>
+                    <a href="./plan.html">پلن‌های همکاری</a>
+                    <a href="./plan.html">پلن‌ فریلنسر</a>
+
                     <a href="./plan.html">پلن‌های همکاری</a>
                 </nav>
             </div>
@@ -52,8 +56,9 @@
             <a class="logo" href="./index.html"><img src="./assets/img/logo png 2_103307.png" alt=""></a>
 
             <div class="navlinks">
-                <a class="link" href="./index.html">خانه</a>
-                <a class="link" href="./shop.html">فروشگاه</a>
+                <a class="link" href="./index.html">کلاب فریلنسر</a>
+                <a class="link" href="./index.html">اسنپ‌برند</a>
+                <a class="link" href="./shop.html">مارکت</a>
                 <span class="divider"></span>
                 <a class="btn" href="./Registration.html">ثبت‌نام</a>
                 <a class="btn" href="./login.html">ورود</a>
@@ -353,375 +358,7 @@
   </div>
 </footer>
 
-    <script>
-        // === Snapbrand: Dynamic Freelancer Profiles Display ===
-        (function(){
-            const PROFILE_STORAGE_KEY = 'freelancerProfiles';
-
-            // Load published profiles from localStorage
-            function loadPublishedProfiles() {
-                try {
-                  const profiles = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || '[]');
-                  return profiles.filter(profile => profile.isPublished === true);
-                } catch (e) {
-                  console.error('Error loading profiles:', e);
-                  return [];
-                }
-              }
-
-            // Generate freelancer card HTML
-            function generateFreelancerCard(profile) {
-                const avatarSrc = profile.avatar || 'https://via.placeholder.com/80';
-                const coverStyle = profile.cover ? 
-                    `background-image: url('${profile.cover}'); background-size: cover; background-position: center;` : 
-                    'background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);';
-                
-                const skills = profile.skills ? profile.skills.slice(0, 4) : [];
-                const works = profile.works ? profile.works.length : 0;
-                const products = profile.products ? profile.products.length : 0;
-                
-                return `
-      <div class="freelancer-card" data-profile-id="${profile.id}">
-        <div class="freelancer-header" style="${coverStyle}">
-          <img src="${avatarSrc}" alt="${profile.name}" class="freelancer-avatar">
-        </div>
-        <div class="freelancer-body">
-          <h3 class="freelancer-name">${profile.name || 'نام فریلنسر'}</h3>
-          <p class="freelancer-title">${profile.title || 'عنوان شغلی'}</p>
-          <div class="freelancer-rating">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star-half-alt"></i>
-            4.8 (12 نظر)
-          </div>
-          <p class="freelancer-description">${profile.about || 'توضیحات فریلنسر در اینجا نمایش داده می‌شود.'}</p>
-          <div class="freelancer-skills">
-            ${skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
-            ${skills.length === 0 ? '<span class="skill-tag">مهارت‌ها</span>' : ''}
-          </div>
-          <div class="freelancer-stats">
-            <div class="stat-item">
-              <div class="stat-value">${works}</div>
-              <div class="stat-label">نمونه‌کار</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-value">${products}</div>
-              <div class="stat-label">محصول</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-value">${profile.status ? profile.status.length : 0}</div>
-              <div class="stat-label">وضعیت</div>
-            </div>
-          </div>
-          <div class="freelancer-actions">
-            <button class="btn-secondary" onclick="viewFreelancerProfile('${profile.id}')">پروفایل</button>
-            <button class="btn-primary" onclick="contactFreelancer('${profile.id}')">ارسال پیشنهاد</button>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-
-            // Render freelancer profiles
-            function renderFreelancerProfiles() {
-                const profiles = loadPublishedProfiles();
-                const grid = document.getElementById('freelancersGrid');
-                
-                if (profiles.length === 0) {
-                    grid.innerHTML = `
-                        <div style="text-align: center; padding: 40px; color: #666;">
-                            <i class="fas fa-users" style="font-size: 48px; margin-bottom: 16px; opacity: 0.5;"></i>
-                            <h3>هنوز پروفایلی منتشر نشده است</h3>
-                            <p>فریلنسرها می‌توانند پروفایل خود را در صفحه پروفایل منتشر کنند.</p>
-                        </div>
-                    `;
-                } else {
-                    grid.innerHTML = profiles.map(profile => generateFreelancerCard(profile)).join('');
-                }
-            }
-
-            // View freelancer profile in modal
-            function viewFreelancerProfile(profileId) {
-                const profiles = loadPublishedProfiles();
-                const profile = profiles.find(p => p.id === profileId);
-                
-                if (profile) {
-                    // Update modal content with profile data
-                    const modal = document.getElementById('freelancerProfileModal');
-                    const avatar = modal.querySelector('.profile-avatar-large');
-                    const name = modal.querySelector('.profile-name');
-                    const title = modal.querySelector('.profile-title');
-                    const about = modal.querySelector('.profile-section p');
-                    const skills = modal.querySelector('.freelancer-skills');
-                    
-                    avatar.src = profile.avatar || 'https://via.placeholder.com/120';
-                    name.textContent = profile.name || 'نام فریلنسر';
-                    title.textContent = profile.title || 'عنوان شغلی';
-                    about.textContent = profile.about || 'توضیحات فریلنسر در اینجا نمایش داده می‌شود.';
-                    
-                    if (profile.skills && profile.skills.length > 0) {
-                        skills.innerHTML = profile.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('');
-                    } else {
-                        skills.innerHTML = '<span class="skill-tag">مهارت‌ها</span>';
-                    }
-                    
-                    openModal('freelancerProfileModal');
-                }
-            }
-
-            // Contact freelancer
-            function contactFreelancer(profileId) {
-                const profiles = loadPublishedProfiles();
-                const profile = profiles.find(p => p.id === profileId);
-                
-                if (profile && profile.contactInfo) {
-                    const contactInfo = profile.contactInfo;
-                    let contactText = `اطلاعات تماس ${profile.name}:\n\n`;
-                    
-                    if (contactInfo.phone) contactText += `📱 تلفن: ${contactInfo.phone}\n`;
-                    if (contactInfo.telegram) contactText += `📱 تلگرام: ${contactInfo.telegram}\n`;
-                    if (contactInfo.whatsapp) contactText += `📱 واتس‌اپ: ${contactInfo.whatsapp}\n`;
-                    if (contactInfo.instagram) contactText += `📷 اینستاگرام: ${contactInfo.instagram}\n`;
-                    if (contactInfo.website) contactText += `🌐 وب‌سایت: ${contactInfo.website}\n`;
-                    
-                    alert(contactText);
-                } else {
-                    alert('اطلاعات تماس در دسترس نیست.');
-                }
-            }
-            document.addEventListener('DOMContentLoaded', function() {
-                renderFreelancerProfiles();
-              });
-            
-              // Make functions globally available
-              window.viewFreelancerProfile = viewFreelancerProfile;
-              window.contactFreelancer = contactFreelancer;
-
-
-            // Setup search and filter functionality
-            function setupSearchAndFilter() {
-                const searchInput = document.querySelector('.search-box input');
-                const categoryChips = document.querySelectorAll('.category-chip');
-                
-                // Search functionality
-                if (searchInput) {
-                    searchInput.addEventListener('input', function() {
-                        const searchTerm = this.value.toLowerCase();
-                        filterProfiles(searchTerm);
-                    });
-                }
-            
-                // Category filter
-                categoryChips.forEach(chip => {
-                    chip.addEventListener('click', function() {
-                        const category = this.textContent;
-                        filterProfilesByCategory(category);
-                    });
-                });
-            }
-
-            // Filter profiles by search term
-            function filterProfiles(searchTerm) {
-                const profiles = loadPublishedProfiles();
-                const filteredProfiles = profiles.filter(profile => {
-                    const name = (profile.name || '').toLowerCase();
-                    const title = (profile.title || '').toLowerCase();
-                    const about = (profile.about || '').toLowerCase();
-                    const skills = (profile.skills || []).join(' ').toLowerCase();
-                    
-                    return name.includes(searchTerm) || 
-                           title.includes(searchTerm) || 
-                           about.includes(searchTerm) || 
-                           skills.includes(searchTerm);
-                });
-                
-                renderFilteredProfiles(filteredProfiles);
-            }
-
-            // Filter profiles by category
-            function filterProfilesByCategory(category) {
-                if (category === 'همه') {
-                    renderFreelancerProfiles();
-                    return;
-                }
-                
-                const profiles = loadPublishedProfiles();
-                const filteredProfiles = profiles.filter(profile => {
-                    const skills = profile.skills || [];
-                    return skills.some(skill => skill.toLowerCase().includes(category.toLowerCase()));
-                });
-                
-                renderFilteredProfiles(filteredProfiles);
-            }
-
-            // Render filtered profiles
-            function renderFilteredProfiles(profiles) {
-                const grid = document.getElementById('freelancersGrid');
-                
-                if (profiles.length === 0) {
-                    grid.innerHTML = `
-                        <div style="text-align: center; padding: 40px; color: #666;">
-                            <i class="fas fa-search" style="font-size: 48px; margin-bottom: 16px; opacity: 0.5;"></i>
-                            <h3>نتیجه‌ای یافت نشد</h3>
-                            <p>لطفاً جستجوی خود را تغییر دهید.</p>
-                        </div>
-                    `;
-                } else {
-                    grid.innerHTML = profiles.map(profile => generateFreelancerCard(profile)).join('');
-                }
-            }
-
-            // Initialize when DOM is loaded
-            document.addEventListener('DOMContentLoaded', function() {
-                renderFreelancerProfiles();
-                setupSearchAndFilter();
-            });
-
-            // Refresh profiles when page becomes visible
-            document.addEventListener('visibilitychange', function() {
-                if (!document.hidden) {
-                    renderFreelancerProfiles();
-                }
-            });
-
-            // Make functions globally available
-            window.viewFreelancerProfile = viewFreelancerProfile;
-            window.contactFreelancer = contactFreelancer;
-        })();
-
-        // === Snapbrand: Demo Data Initialization ===
-        (function(){
-            const PROFILE_STORAGE_KEY = 'freelancerProfiles';
-            
-            // Initialize demo data if no profiles exist
-            function initializeDemoData() {
-                try {
-                    const existingProfiles = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || '[]');
-                    
-                    if (existingProfiles.length === 0) {
-                        const demoProfiles = [
-                            {
-                                id: 'demo1',
-                                name: 'علی رضایی',
-                                title: 'توسعه‌دهنده فرانت‌اند',
-                                location: 'تهران، ایران',
-                                about: 'توسعه‌دهنده فرانت‌اند با 5 سال سابقه کار در زمینه React و Vue.js. علاقه‌مند به ساخت رابط‌های کاربری مدرن و بهینه.',
-                                skills: ['React', 'Vue.js', 'JavaScript', 'CSS3', 'HTML5'],
-                                apps: ['VS Code', 'GitHub', 'Figma'],
-                                status: ['پروژه‌ای', 'فریلنس'],
-                                works: [],
-                                products: [],
-                                avatar: 'https://via.placeholder.com/80',
-                                cover: '',
-                                contactInfo: {
-                                    phone: '09120000001',
-                                    telegram: '@ali_developer',
-                                    whatsapp: '09120000001',
-                                    instagram: 'ali_web_dev'
-                                },
-                                createdAt: new Date().toISOString(),
-                                updatedAt: new Date().toISOString(),
-                                isPublished: true
-                            },
-                            {
-                                id: 'demo2',
-                                name: 'سارا اکبری',
-                                title: 'طراح UI/UX',
-                                location: 'اصفهان، ایران',
-                                about: 'طراح UI/UX با تمرکز بر تجربه کاربری و طراحی محصول. متخصص در طراحی اپلیکیشن‌های موبایل و وب.',
-                                skills: ['UI/UX', 'Figma', 'Adobe XD', 'Prototype', 'Sketch'],
-                                apps: ['Figma', 'Adobe XD', 'Sketch', 'InVision'],
-                                status: ['تمام‌وقت', 'پاره‌وقت'],
-                                works: [],
-                                products: [],
-                                avatar: 'https://via.placeholder.com/80',
-                                cover: '',
-                                contactInfo: {
-                                    phone: '09120000002',
-                                    telegram: '@sara_designer',
-                                    whatsapp: '09120000002',
-                                    instagram: 'sara_ui_ux'
-                                },
-                                createdAt: new Date().toISOString(),
-                                updatedAt: new Date().toISOString(),
-                                isPublished: true
-                            },
-                            {
-                                id: 'demo3',
-                                name: 'محمد کریمی',
-                                title: 'توسعه‌دهنده بک‌اند',
-                                location: 'مشهد، ایران',
-                                about: 'توسعه‌دهنده بک‌اند با تخصص در Node.js و Python. متخصص در طراحی API و پایگاه داده.',
-                                skills: ['Node.js', 'Python', 'MongoDB', 'PostgreSQL', 'Docker'],
-                                apps: ['VS Code', 'Postman', 'Docker Desktop', 'GitHub'],
-                                status: ['پروژه‌ای', 'تمام‌وقت'],
-                                works: [],
-                                products: [],
-                                avatar: 'https://via.placeholder.com/80',
-                                cover: '',
-                                contactInfo: {
-                                    phone: '09120000003',
-                                    telegram: '@mohammad_backend',
-                                    whatsapp: '09120000003',
-                                    instagram: 'mohammad_dev'
-                                },
-                                createdAt: new Date().toISOString(),
-                                updatedAt: new Date().toISOString(),
-                                isPublished: true
-                            }
-                        ];
-                        
-                        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(demoProfiles));
-                        console.log('Demo profiles initialized');
-                    }
-                } catch (e) {
-                    console.error('Error initializing demo data:', e);
-                }
-            }
-            
-            // Initialize demo data when page loads
-            document.addEventListener('DOMContentLoaded', function() {
-                initializeDemoData();
-            });
-        })();
-
-        // Modal Functions
-        function openModal(modalId) {
-            document.getElementById(modalId).classList.add('active');
-        }
-
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.remove('active');
-        }
-
-        // Close modal when clicking outside
-        window.onclick = function(event) {
-            if (event.target.classList.contains('modal')) {
-                event.target.classList.remove('active');
-            }
-        }
-
-        // Category Filter
-        document.querySelectorAll('.category-chip').forEach(chip => {
-            chip.addEventListener('click', function() {
-                document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
-                this.classList.add('active');
-                // In a real application, this would filter the freelancers
-            });
-        });
-
-        // Form submission
-        document.querySelectorAll('form').forEach(form => {
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                alert('پیشنهاد با موفقیت ارسال شد!');
-                closeModal('hireFreelancerModal');
-            });
-        });
-    </script>
+    
     <script src="./assets/js/modiriat-freelancers.js"></script>
 </body>
 </html>

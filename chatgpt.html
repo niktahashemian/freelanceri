@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ChatGPT UI Clone - Model Menu</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ---------- CSS Variables (Light & Dark) ---------- */
+        :root {
+            --main-surface: #ffffff;
+            --sidebar-surface: #f7f7f8;
+            --text-primary: #171717;
+            --text-secondary: #4b5563;
+            --text-tertiary: #6b7280;
+            --surface-hover: rgba(0, 0, 0, 0.05);
+            --border-light: #e5e5e5;
+            --border-heavy: #d1d5db;
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --composer-radius: 28px;
+            --sidebar-width: 260px;
+            --sidebar-rail-width: 68px;
+            --header-height: 60px;
+            --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --main-surface: #111111;
+                --sidebar-surface: #1e1e1e;
+                --text-primary: #ececec;
+                --text-secondary: #a1a1aa;
+                --text-tertiary: #71717a;
+                --surface-hover: rgba(255, 255, 255, 0.08);
+                --border-light: #2a2a2a;
+                --border-heavy: #3a3a3a;
+            }
+        }
+
+        body.dark {
+            --main-surface: #111111;
+            --sidebar-surface: #1e1e1e;
+            --text-primary: #ececec;
+            --text-secondary: #a1a1aa;
+            --text-tertiary: #71717a;
+            --surface-hover: rgba(255, 255, 255, 0.08);
+            --border-light: #2a2a2a;
+            --border-heavy: #3a3a3a;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--main-surface);
+            color: var(--text-primary);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Layout */
+        .app {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+
+        /* ========= SIDEBAR ========= */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-surface);
+            border-right: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            flex-shrink: 0;
+            transition: width 0.2s ease;
+        }
+
+        .sidebar.collapsed {
+            width: var(--sidebar-rail-width);
+        }
+
+        .sidebar.collapsed .nav-item span,
+        .sidebar.collapsed .recent-item span,
+        .sidebar.collapsed .profile-info,
+        .sidebar.collapsed .recents-section .section-title,
+        .sidebar.collapsed .sidebar-footer .nav-item span,
+        .sidebar.collapsed .logo span {
+            display: none;
+        }
+
+        .sidebar.collapsed .recents-section {
+            display: none;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            height: var(--header-height);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 1.2rem;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .close-sidebar-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-tertiary);
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.1s;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-sidebar-btn:hover {
+            background: var(--surface-hover);
+            color: var(--text-primary);
+        }
+
+        .sidebar-nav {
+            padding: 16px 12px;
+            flex: 1;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.1s;
+            margin-bottom: 2px;
+        }
+
+        .nav-item i {
+            width: 20px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .nav-item:hover {
+            background-color: var(--surface-hover);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background-color: var(--surface-hover);
+            color: var(--text-primary);
+        }
+
+        .recents-section {
+            margin-top: 24px;
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 8px 12px;
+            color: var(--text-tertiary);
+        }
+
+        .recent-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .recent-item i {
+            width: 20px;
+            font-size: 0.9rem;
+        }
+
+        .recent-item:hover {
+            background-color: var(--surface-hover);
+            color: var(--text-primary);
+        }
+
+        .sidebar-footer {
+            border-top: 1px solid var(--border-light);
+            padding: 16px 12px;
+            margin-top: auto;
+        }
+
+        .profile-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .profile-item:hover {
+            background-color: var(--surface-hover);
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            background-color: #10a37f;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .profile-plan {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+
+        /* ========= MAIN CONTENT ========= */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .main-header {
+            position: sticky;
+            top: 0;
+            background-color: var(--main-surface);
+            height: var(--header-height);
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-light);
+            z-index: 10;
+        }
+
+        /* Model dropdown container */
+        .model-dropdown {
+            position: relative;
+        }
+
+        .model-switcher {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        .model-switcher:hover {
+            background-color: var(--surface-hover);
+        }
+
+        /* Dropdown menu */
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            min-width: 240px;
+            background-color: var(--main-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            padding: 8px 0;
+            z-index: 100;
+            display: none;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: background 0.1s;
+            color: var(--text-primary);
+        }
+
+        .dropdown-item i {
+            width: 20px;
+            font-size: 1rem;
+            color: var(--text-tertiary);
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--surface-hover);
+        }
+
+        .dropdown-item.selected {
+            background-color: var(--surface-hover);
+            font-weight: 500;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background-color: var(--border-light);
+            margin: 8px 0;
+        }
+
+        /* Header actions */
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-tertiary);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-btn:hover {
+            background-color: var(--surface-hover);
+            color: var(--text-primary);
+        }
+
+        /* Chat area */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 24px 40px;
+        }
+
+        .welcome-heading {
+            font-size: 2rem;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 32px;
+            color: var(--text-primary);
+        }
+
+        .composer {
+            max-width: 700px;
+            width: 100%;
+            background-color: var(--main-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--composer-radius);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .composer:focus-within {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-color: var(--border-heavy);
+        }
+
+        .composer-inner {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            padding: 12px 16px;
+        }
+
+        .composer-textarea {
+            flex: 1;
+            border: none;
+            resize: none;
+            font-family: inherit;
+            font-size: 1rem;
+            line-height: 1.5;
+            background: transparent;
+            color: var(--text-primary);
+            outline: none;
+            min-height: 28px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .composer-textarea:empty:before {
+            content: attr(data-placeholder);
+            color: var(--text-tertiary);
+        }
+
+        .composer-btn {
+            background: none;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-tertiary);
+            transition: background 0.1s;
+            font-size: 1.2rem;
+        }
+
+        .composer-btn:hover {
+            background-color: var(--surface-hover);
+            color: var(--text-primary);
+        }
+
+        .send-btn {
+            background-color: #10a37f;
+            color: white;
+        }
+
+        .send-btn:hover {
+            background-color: #0e8c6d;
+            color: white;
+        }
+
+        .chat-message {
+            max-width: 80%;
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            border-radius: 24px;
+            word-wrap: break-word;
+        }
+
+        .user-message {
+            background-color: var(--surface-hover);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            color: var(--text-primary);
+        }
+
+        .bot-message {
+            background-color: transparent;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-light);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--border-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-tertiary);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <!-- SIDEBAR (همانند قبل) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="logo" id="newChatBtn"><i class="fas fa-comment-dots"></i> <span>ChatGPT</span></button>
+                <button class="close-sidebar-btn" id="toggleSidebarBtn" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <div class="sidebar-nav">
+                <div class="nav-item active" id="newChatNav"><i class="fas fa-pen-square"></i> <span>New chat</span>
+                </div>
+                <div class="nav-item"><i class="fas fa-search"></i> <span>Search chats</span></div>
+                <div class="nav-item"><i class="fas fa-layer-group"></i> <span>Library</span></div>
+                <div class="nav-item"><i class="fas fa-mobile-alt"></i> <span>Apps</span></div>
+                <div class="nav-item"><i class="fas fa-code"></i> <span>Codex</span></div>
+                <div class="nav-item"><i class="fas fa-ellipsis-h"></i> <span>More</span></div>
+                
+            </div>
+            <div class="sidebar-footer">
+                
+                <div class="nav-item" style="margin-top: 12px;"><i class="fas fa-gem"></i> <span>Upgrade</span></div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+            <header class="main-header">
+                <!-- مدل dropdown -->
+                <div class="model-dropdown" id="modelDropdown">
+                    <button class="model-switcher" id="modelSwitcherBtn">
+                        <i class="fas fa-cpu"></i> <span id="selectedModelLabel">ChatGPT</span> <i
+                            class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>
+                    </button>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <div class="dropdown-item" data-model="ChatGPT (GPT-4o)">
+                            <i class="fas fa-robot"></i> ChatGPT (GPT-4o)
+                        </div>
+                        <div class="dropdown-item" data-model="GPT-4.5">
+                            <i class="fas fa-brain"></i> GPT-4.5
+                        </div>
+                        <div class="dropdown-item" data-model="GPT-5">
+                            <i class="fas fa-microchip"></i> GPT-5
+                        </div>
+                        <div class="dropdown-item" data-model="GPT-5 Pro">
+                            <i class="fas fa-star"></i> GPT-5 Pro
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item" data-model="Deep Research">
+                            <i class="fas fa-chart-line"></i> Deep Research
+                        </div>
+                        <div class="dropdown-item" data-model="Reasoning (o4-mini)">
+                            <i class="fas fa-brain"></i> Reasoning (o4-mini)
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="tempChatBtn" aria-label="Temporary chat"><i
+                            class="fas fa-clock"></i></button>
+                    <button class="icon-btn" id="settingsBtn" aria-label="Settings"><i class="fas fa-cog"></i></button>
+                </div>
+            </header>
+
+            <div class="chat-container" id="chatContainer">
+                <h1 class="welcome-heading" id="welcomeHeading">What are you working on?</h1>
+                <div class="composer">
+                    <div class="composer-inner">
+                        <button class="composer-btn" id="attachBtn"><i class="fas fa-plus"></i></button>
+                        <div class="composer-textarea" contenteditable="true" id="promptInput"
+                            data-placeholder="Ask anything"></div>
+                        <button class="composer-btn send-btn" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+                <div style="margin-top: 24px; font-size: 0.7rem; color: var(--text-tertiary); text-align: center;">
+                    ChatGPT can make mistakes. Check important info.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            // ---------- عناصر DOM ----------
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.getElementById('toggleSidebarBtn');
+            const newChatBtn = document.getElementById('newChatBtn');
+            const newChatNav = document.getElementById('newChatNav');
+            const welcomeHeading = document.getElementById('welcomeHeading');
+            const promptDiv = document.getElementById('promptInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const chatContainer = document.getElementById('chatContainer');
+            const settingsBtn = document.getElementById('settingsBtn');
+            const tempChatBtn = document.getElementById('tempChatBtn');
+            const attachBtn = document.getElementById('attachBtn');
+
+            // عناصر مربوط به منوی مدل
+            const modelSwitcherBtn = document.getElementById('modelSwitcherBtn');
+            const dropdownMenu = document.getElementById('dropdownMenu');
+            const selectedModelSpan = document.getElementById('selectedModelLabel');
+            let currentModel = "ChatGPT (GPT-4o)";  // مدل پیش‌فرض
+
+            // ---------- سایدبار (بستن/باز کردن با کلیک روی سه خط) ----------
+            if (toggleBtn && sidebar) {
+                toggleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    sidebar.classList.toggle('collapsed');
+                });
+            }
+
+            // ---------- منوی کشویی مدل ----------
+            function showDropdown() {
+                dropdownMenu.classList.add('show');
+            }
+            function hideDropdown() {
+                dropdownMenu.classList.remove('show');
+            }
+            function toggleDropdown() {
+                dropdownMenu.classList.toggle('show');
+            }
+
+            if (modelSwitcherBtn && dropdownMenu) {
+                modelSwitcherBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleDropdown();
+                });
+                // بستن منو با کلیک بیرون
+                document.addEventListener('click', function (e) {
+                    if (!modelSwitcherBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                        hideDropdown();
+                    }
+                });
+                // انتخاب مدل
+                const dropdownItems = document.querySelectorAll('.dropdown-item');
+                dropdownItems.forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const modelName = item.getAttribute('data-model');
+                        if (modelName) {
+                            currentModel = modelName;
+                            selectedModelSpan.innerText = modelName;
+                            hideDropdown();
+                            // (اختیاری) می‌توانید یک پیام لاگ بدهید
+                            console.log(`مدل به ${currentModel} تغییر کرد`);
+                        }
+                    });
+                });
+            }
+
+            // ---------- ریست چت (پاک کردن گفتگو) ----------
+            function resetChat() {
+                const messages = document.querySelectorAll('.chat-message');
+                messages.forEach(msg => msg.remove());
+                if (promptDiv) {
+                    promptDiv.innerText = '';
+                    promptDiv.dispatchEvent(new Event('input'));
+                }
+                welcomeHeading.style.display = 'block';
+                document.querySelector('.main').scrollTop = 0;
+            }
+
+            // اضافه کردن پیام کاربر
+            function addUserMessage(text) {
+                if (!text.trim()) return;
+                if (welcomeHeading.style.display !== 'none') welcomeHeading.style.display = 'none';
+                const userMsg = document.createElement('div');
+                userMsg.className = 'chat-message user-message';
+                userMsg.innerText = text;
+                const composer = document.querySelector('.composer');
+                chatContainer.insertBefore(userMsg, composer);
+                document.querySelector('.main').scrollTop = document.querySelector('.main').scrollHeight;
+            }
+
+            function addBotMessage(text) {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'chat-message bot-message';
+                botMsg.innerText = text;
+                const composer = document.querySelector('.composer');
+                chatContainer.insertBefore(botMsg, composer);
+                document.querySelector('.main').scrollTop = document.querySelector('.main').scrollHeight;
+            }
+
+            // ارسال پیام
+            function sendMessage() {
+                let text = promptDiv.innerText.trim();
+                if (text === '') return;
+                addUserMessage(text);
+                promptDiv.innerText = '';
+                promptDiv.dispatchEvent(new Event('input'));
+                setTimeout(() => {
+                    addBotMessage(`[${currentModel}] پاسخ دمو: شما گفتید "${text.substring(0, 60)}${text.length > 60 ? '…' : ''}"`);
+                }, 400);
+            }
+
+            // رویدادها
+            if (newChatBtn) newChatBtn.addEventListener('click', resetChat);
+            if (newChatNav) newChatNav.addEventListener('click', resetChat);
+            if (sendBtn) sendBtn.addEventListener('click', sendMessage);
+            if (promptDiv) {
+                promptDiv.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        sendMessage();
+                    }
+                });
+                promptDiv.addEventListener('input', function () {
+                    if (this.innerText.trim() === '') this.setAttribute('data-placeholder', 'Ask anything');
+                    else this.removeAttribute('data-placeholder');
+                });
+                promptDiv.dispatchEvent(new Event('input'));
+            }
+            if (settingsBtn) settingsBtn.addEventListener('click', () => document.body.classList.toggle('dark'));
+            if (tempChatBtn) tempChatBtn.addEventListener('click', () => alert('حالت موقت: مکالمه ذخیره نمی‌شود (دمو)'));
+            if (attachBtn) attachBtn.addEventListener('click', () => alert('آپلود فایل: تصاویر، اسناد و ... (دمو)'));
+        })();
+    </script>
+</body>
+
+</html>

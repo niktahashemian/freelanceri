@@ -1,3 +1,60 @@
+.snapbrand-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f9f9f9;
+    margin: 30px auto;
+    padding: 25px;
+    border: 3px solid #ccc;
+    border-radius: 8px;
+    max-width: 1200px;
+}
+
+.snapbrand-content {
+    flex: 1;
+    padding-left: 20px;
+}
+
+.snapbrand-content h1 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.snapbrand-content p {
+    margin-bottom: 15px;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.snapbrand-image {
+    flex: 0 0 300px;
+}
+
+.snapbrand-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+
+@media (max-width: 968px) {
+    .snapbrand-section {
+        flex-direction: column;
+        text-align: center;
+        margin: 20px 15px;
+    }
+    
+    .snapbrand-content {
+        padding-left: 0;
+        margin-bottom: 20px;
+    }
+    
+    .snapbrand-image {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 300px;
+    }
+}
 :root {
     --blue: #003DFF;
     --yellow: #FFFF00;
@@ -1063,6 +1120,139 @@ display: block;
         width: 25px;
         height: 25px;
     }
+}
+
+/* ریسپانسیو کامل برای کل صفحه */
+@media (max-width: 1200px) {
+  .container, .wrap {
+    max-width: 98vw;
+    padding: 0 1vw;
+  }
+}
+
+@media (max-width: 992px) {
+  .navbar {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 8px 4vw;
+  }
+  .navlinks {
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+  .cluster {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    grid-template-columns: 1fr;
+    padding: 8px 2vw;
+  }
+  .logo img {
+    max-width: 120px;
+    height: auto;
+  }
+  .navlinks {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .snapbrand-section {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 4vw;
+  }
+  .snapbrand-image img {
+    max-width: 100%;
+    height: auto;
+  }
+  .sb .cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .posts-container {
+    grid-template-columns: 1fr;
+  }
+  .slide-content {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 6px 2vw;
+  }
+  .logo img {
+    max-width: 90px;
+  }
+  .snapbrand-section {
+    padding: 8px 2vw;
+  }
+  .sb .cols {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .sb .enamad img {
+    height: 80px;
+  }
+  .slide h2 {
+    font-size: 1.2rem;
+  }
+  .slide p {
+    font-size: 0.95rem;
+  }
+  .slide-content {
+    padding: 8px;
+  }
+  .search-full-width, .search-container {
+    padding: 0 4px;
+  }
+  .bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .scroller {
+    flex-wrap: wrap;
+    overflow-x: auto;
+    gap: 4px;
+  }
+  .pill {
+    font-size: 0.95rem;
+    padding: 6px 10px;
+  }
+  .posts-container {
+    grid-template-columns: 1fr !important;
+  }
+  .post {
+    min-width: 0;
+    width: 100%;
+    margin: 0 0 16px 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .slide-content h2, .slide-content p {
+    font-size: 0.9rem;
+  }
+  .pill {
+    font-size: 0.85rem;
+    padding: 4px 6px;
+  }
+}
+
+/* مخفی کردن اسکرول‌بار scroller در موبایل */
+@media (max-width: 600px) {
+  .scroller {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scroller::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 footer.sb {

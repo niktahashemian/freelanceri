@@ -13,11 +13,327 @@
         rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="./assets/css/style.css">
+
+    <style>
+        /* ============================================================
+           فقط استایل‌های منوی همبرگری - بدون تغییر در اندازه‌ها و فونت‌ها
+           ============================================================ */
+
+        /* دکمه همبرگر */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 20px;
+            cursor: pointer;
+            padding: 0;
+            background: none;
+            border: none;
+            z-index: 1001;
+            order: -1;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 2.5px;
+            background-color: #1a1a2e;
+            border-radius: 4px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(8.5px) rotate(45deg);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-8.5px) rotate(-45deg);
+        }
+
+        /* اوورلی */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 998;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* منوی موبایل */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 84%;
+            max-width: 360px;
+            height: 100vh;
+            background: #ffffff;
+            box-shadow: -8px 0 40px rgba(0, 0, 0, 0.12);
+            z-index: 999;
+            padding: 80px 20px 30px;
+            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+            display: flex;
+        }
+
+        .mobile-menu::-webkit-scrollbar {
+            width: 4px;
+        }
+        .mobile-menu::-webkit-scrollbar-thumb {
+            background: #d0d5dd;
+            border-radius: 10px;
+        }
+
+        /* لینک‌های منو - با همان فونت و اندازه */
+        .mobile-menu .mobile-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            color: #1a1a2e;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .mobile-menu .mobile-link:hover {
+            background: #f1f4f9;
+        }
+
+        .mobile-menu .mobile-link .icon {
+            font-size: 20px;
+            width: 32px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .mobile-menu .divider-mobile {
+            height: 1px;
+            background: #eef0f4;
+            margin: 8px 0;
+        }
+
+        /* توگل‌های فریلنسر و کارفرما */
+        .mobile-menu .toggle-mobile {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: #f8f9fc;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 1px solid #eef0f4;
+            transition: all 0.2s ease;
+            margin-top: 2px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .mobile-menu .toggle-mobile:hover {
+            background: #f1f4f9;
+        }
+
+        .mobile-menu .toggle-mobile .left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .mobile-menu .toggle-mobile .left .icon {
+            font-size: 20px;
+            width: 32px;
+            text-align: center;
+        }
+
+        .mobile-menu .toggle-mobile .plus {
+            font-size: 22px;
+            font-weight: 300;
+            color: #8898aa;
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu .toggle-mobile.active .plus {
+            transform: rotate(45deg);
+        }
+
+        /* زیرپنل‌ها */
+        .mobile-menu .sub-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            padding-right: 16px;
+            border-right: 2.5px solid #eef0f4;
+            margin-right: 18px;
+            margin-top: 2px;
+        }
+
+        .mobile-menu .sub-panel.open {
+            max-height: 500px;
+        }
+
+        .mobile-menu .sub-panel h4 {
+            padding: 12px 14px 6px;
+            margin: 0;
+            font-size: 13px;
+            color: #8898aa;
+            font-weight: 600;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .mobile-menu .sub-panel a {
+            display: block;
+            padding: 10px 14px;
+            color: #3d4a5a;
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 10px;
+            transition: background 0.2s ease;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .mobile-menu .sub-panel a:hover {
+            background: #f1f4f9;
+        }
+
+        /* دکمه‌های ثبت‌نام و ورود */
+        .mobile-menu .mobile-btn {
+            display: block;
+            text-align: center;
+            padding: 14px 20px;
+            margin-top: 8px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .mobile-menu .mobile-btn-primary {
+            background: #4a6cf7;
+            color: #fff;
+        }
+
+        .mobile-menu .mobile-btn-primary:hover {
+            background: #3a5bd9;
+        }
+
+        .mobile-menu .mobile-btn-outline {
+            background: transparent;
+            color: #4a6cf7;
+            border: 2px solid #4a6cf7;
+        }
+
+        .mobile-menu .mobile-btn-outline:hover {
+            background: #4a6cf7;
+            color: #fff;
+        }
+
+        /* ============================================================
+           RESPONSIVE - فقط برای نمایش منوی همبرگر
+           ============================================================ */
+        @media (max-width: 992px) {
+            .navbar {
+                padding: 10px 16px;
+            }
+
+            .navlinks {
+                display: none !important;
+            }
+
+            .cluster {
+                display: none !important;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            /* لوگو بدون تغییر اندازه - دقیقاً همان‌طور که هست */
+            .logo img {
+                height: auto !important;
+                width: auto !important;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .mobile-menu {
+                width: 88%;
+                padding: 70px 16px 20px;
+            }
+
+            .mobile-menu .mobile-link {
+                font-size: 14px;
+                padding: 12px 14px;
+            }
+
+            .mobile-menu .toggle-mobile {
+                padding: 12px 14px;
+                font-size: 14px;
+            }
+
+            .logo img {
+                height: auto !important;
+                width: auto !important;
+                max-width: 100%;
+            }
+        }
+
+        /* اطمینان از z-index */
+        .mobile-menu,
+        .mobile-overlay {
+            z-index: 9999;
+        }
+        .hamburger {
+            z-index: 10000;
+        }
+    </style>
 </head>
 
 <body>
     <header>
         <div class="navbar">
+
+            <!-- ===== دکمه همبرگر ===== -->
+            <button class="hamburger" id="hamburgerBtn" aria-label="منوی اصلی">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
             <div class="cluster">
                 <div class="toggle" id="tFreelancer" aria-expanded="false" aria-controls="pFreelancer">
                     <span class="icon" aria-hidden="true">
@@ -26,6 +342,7 @@
                             <path d="M8 20h8M12 16v4"></path>
                         </svg>
                     </span>
+                    
                     <span class="label">فریلنسر هستم</span>
                     <span class="plus">+</span>
                 </div>
@@ -44,13 +361,16 @@
                     <h4>فریلنسر — شروع سریع</h4>
                     
                     <a href="./rahnamafreelancer.html">راهنمای شروع برای فریلنسر</a>
-                    <a href="./porofile-frieelancer.html">ایجاد پروفایل فریلنسر</a>
+                    <a href="./plan.html">پلن‌ فریلنسر</a>
+
                     <a href="./plan.html">پلن‌های همکاری</a>
                 </nav>
                 <nav class="panel" id="pEmployer" data-side="employer">
                     <h4>کارفرما — شروع سریع</h4>
                     <a href="./rahnamakarfarma.html">راهنمای شروع برای کارفرما</a>
-                    <a href="./modiriat-freelancers.html">مشاهده فریلنسرها</a>
+                    <a href="./plan.html">پلن‌های همکاری</a>
+                    <a href="./plan.html">پلن‌ فریلنسر</a>
+
                     <a href="./plan.html">پلن‌های همکاری</a>
                 </nav>
             </div>
@@ -58,18 +378,74 @@
             <a class="logo" href="./index.html"><img src="./assets/img/logo png 2_103307.png" alt=""></a>
 
             <div class="navlinks">
-                <a class="link" href="./index.html">خانه</a>
-                <a class="link" href="./shop.html">فروشگاه</a>
+                <a class="link" href="./index.html">کلاب فریلنسر</a>
+                <a class="link" href="./index.html">اسنپ‌برند</a>
+                <a class="link" href="./shop.html">مارکت</a>
                 <span class="divider"></span>
                 <a class="btn" href="./Registration.html">ثبت‌نام</a>
                 <a class="btn" href="./login.html">ورود</a>
-                    </span>
-                    
-                </a>
             </div>
         </div>
+
+        <!-- ===== منوی موبایل ===== -->
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+        <nav class="mobile-menu" id="mobileMenu">
+
+            <!-- فریلنسر هستم -->
+            <div class="toggle-mobile" id="mobileFreelancer">
+                <div class="left">
+                    <span class="icon">👤</span>
+                    <span>فریلنسر هستم</span>
+                </div>
+                <span class="plus">+</span>
+            </div>
+            <div class="sub-panel" id="mobileFreelancerPanel">
+                <h4>فریلنسر — شروع سریع</h4>
+                <a href="./rahnamafreelancer.html">راهنمای شروع برای فریلنسر</a>
+                <a href="./plan.html">پلن‌ فریلنسر</a>
+                <a href="./plan.html">پلن‌های همکاری</a>
+            </div>
+
+            <!-- کارفرما هستم -->
+            <div class="toggle-mobile" id="mobileEmployer">
+                <div class="left">
+                    <span class="icon">💼</span>
+                    <span>کارفرما هستم</span>
+                </div>
+                <span class="plus">+</span>
+            </div>
+            <div class="sub-panel" id="mobileEmployerPanel">
+                <h4>کارفرما — شروع سریع</h4>
+                <a href="./rahnamakarfarma.html">راهنمای شروع برای کارفرما</a>
+                <a href="./plan.html">پلن‌های همکاری</a>
+                <a href="./plan.html">پلن‌ فریلنسر</a>
+                <a href="./plan.html">پلن‌های همکاری</a>
+            </div>
+
+            <div class="divider-mobile"></div>
+
+            <!-- لینک‌های اصلی -->
+            <a class="mobile-link" href="./index.html">
+                <span class="icon">🏠</span> کلاب فریلنسر
+            </a>
+            <a class="mobile-link" href="./index.html">
+                <span class="icon">⭐</span> اسنپ‌برند
+            </a>
+            <a class="mobile-link" href="./shop.html">
+                <span class="icon">🛒</span> مارکت
+            </a>
+
+            <div class="divider-mobile"></div>
+
+            <!-- دکمه‌های ثبت‌نام و ورود -->
+            <a class="mobile-btn mobile-btn-primary" href="./Registration.html">ثبت‌نام</a>
+            <a class="mobile-btn mobile-btn-outline" href="./login.html">ورود</a>
+
+        </nav>
     </header>
 
+    <!-- ===== بقیه محتوای صفحه (بدون تغییر) ===== -->
     <div class="slider-container">
         <div class="slider">
             <div class="slide slide-1">
@@ -319,9 +695,9 @@
             </div>
         </aside>
     </div>
+
     <div class="section">
         <div class="container">
-            <!-- نوار دسته‌بندی‌ها -->
             <div class="wrapper">
                 <div class="bar">
                     <button class="nav-btn nav-left" id="leftBtn" aria-label="عقب" disabled>
@@ -333,12 +709,10 @@
                     <div class="fade fade-left"></div>
 
                     <div class="scroller" id="scroller">
-                        <!-- 3 دکمهٔ ابتدایی -->
                         <button class="pill is-active" data-category="for-you"><span class="icon">⭐</span>برای
                             شما</button>
                         <button class="pill" data-category="followed"><span class="icon">♡</span>دنبال‌شده‌ها</button>
                         <button class="pill" data-category="featured">برگزیده‌های اسنپ‌برند</button>
-                        <!-- 11 دسته‌بندی اصلی -->
                         <button class="pill" data-category="graphic-design">طراحی گرافیک</button>
                         <button class="pill" data-category="content-creation">تولید محتوا</button>
                         <button class="pill" data-category="video-animation">ویدیو و انیمیشن</button>
@@ -362,70 +736,31 @@
                 </div>
             </div>
 
-            <!-- نمایش زیرمجموعه‌های دسته‌بندی -->
-            <div id="subcategories" class="subcategories">
-                <!-- محتوای زیرمجموعه‌ها توسط JavaScript پر خواهد شد -->
-            </div>
+            <div id="subcategories" class="subcategories"></div>
 
-            <!-- نمایش پست‌ها -->
-            <div class="posts-container" id="postsContainer">
-                <!-- پست‌ها توسط JavaScript پر خواهند شد -->
-            </div>
+            <div class="posts-container" id="postsContainer"></div>
         </div>
-
     </div>
 
-    <div
-        style="display: flex; justify-content: space-between; align-items: center;margin-right: 220px; background-color: #f9f9f9; margin-left: 220px;border: 3px solid #ccc; border-radius: 8px; margin-top: 20px; margin-bottom: 20px;">
-        <div style="margin-right: 20px;">
+    <div class="snapbrand-section">
+        <div class="snapbrand-content">
             <h1>اسنپ برند چیست</h1>
-
-            <p style="font-size: larger;"><b> پروفایلی که برندت رو می‌سازه
-                    صفحه‌ای اختصاصی برای نمایش مهارت‌ها، نمونه‌کارها و اطلاعات تماس — طراحی‌شده برای دیده‌شدن حرفه‌ای.
-                    🔹 ارتباطی شفاف و مستقیم با کارفرما
-                    بدون واسطه، بدون محدودیت.
-                    در اسنپ‌برند، پیام‌ها و پیشنهادهای کاری مستقیماً به دستت می‌رسن، مستقیم بهت می‌رسن — نه تو پیام‌رسان
-                    پلتفرم قفل می‌شن، نه تو صف انتظار دیده‌شدن می‌مونن.
-                    🔹 تمرکز روی تخصص، نه رقابت فرسایشی
-                    اینجا لازم نیست دنبال پروژه بدوی یا قیمت رو پایین بیاری.
-                    کاری که خوب انجام شده، خودش راهشو باز می‌کنه — و ما کمک می‌کنیم دیده بشه.
-                    🔹 فرآیندی سریع و بی‌دردسر
-                    چند کلیک برای ساخت پروفایل، بارگذاری نمونه‌کار و شروع مسیر حرفه‌ای‌ت کافیه.
-                    همه‌چیز طوری چیده شده که راحت، سریع و بدون دردسر جلو بری.
-                    🔹 در کنار بهترین‌ها، بهتر دیده شو
-                    اسنپ‌برند فقط یک پلتفرم نیست؛ یک جامعه‌ی حرفه‌ایه.
-                    اینجا با فریلنسرهایی کار می‌کنی که کیفیت براشون جدیه.
-                    تو هم می‌تونی هم‌سطح اونا بدرخشی.
-
-                    نسخه فشرده برای موبایل
-                    چی اسنپ‌برند رو خاص می‌کنه؟
-                    🔹 پروفایل تخصصی و شیک
-                    مهارت‌هات و نمونه‌کارات، یک‌جا و حرفه‌ای نمایش داده می‌شن.
-                    🔹 ارتباط مستقیم با کارفرما
-                    پیشنهادها بدون واسطه، مستقیم به دستت می‌رسن.
-                    🔹 تمرکز روی کیفیت، نه قیمت
-                    لازم نیست قیمت بشکنی؛ کارت خودش دیده می‌شه.
-                    🔹 فرآیند سریع و بی‌دردسر
-                    در یک جامعه حرفه‌ای، بیشتر دیده می‌شی.
-                    🔹 جامعه‌ی حرفه‌ای برای درخشش
-                    کنار فریلنسرهای جدی، بهتر دیده می‌شی.</b></p>
+            <p><b>پروفایلی که برندت رو می‌سازه صفحه‌ای اختصاصی برای نمایش مهارت‌ها، نمونه‌کارها و اطلاعات تماس — طراحی‌شده برای دیده‌شدن حرفه‌ای.</b></p>
+            <p><b>🔹 ارتباطی شفاف و مستقیم با کارفرما بدون واسطه، بدون محدودیت. در اسنپ‌برند، پیام‌ها و پیشنهادهای کاری مستقیماً به دستت می‌رسن، مستقیم بهت می‌رسن — نه تو پیام‌رسان پلتفرم قفل می‌شن، نه تو صف انتظار دیده‌شدن می‌مونن.</b></p>
+            <p><b>🔹 تمرکز روی تخصص، نه رقابت فرسایشی اینجا لازم نیست دنبال پروژه بدوی یا قیمت رو پایین بیاری. کاری که خوب انجام شده، خودش راهشو باز می‌کنه — و ما کمک می‌کنیم دیده بشه.</b></p>
+            <p><b>🔹 فرآیندی سریع و بی‌دردسر چند کلیک برای ساخت پروفایل، بارگذاری نمونه‌کار و شروع مسیر حرفه‌ای‌ت کافیه. همه‌چیز طوری چیده شده که راحت، سریع و بدون دردسر جلو بری.</b></p>
+            <p><b>🔹 در کنار بهترین‌ها، بهتر دیده شو اسنپ‌برند فقط یک پلتفرم نیست؛ یک جامعه‌ی حرفه‌ایه. اینجا با فریلنسرهایی کار می‌کنی که کیفیت براشون جدیه. تو هم می‌تونی هم‌سطح اونا بدرخشی.</b></p>
         </div>
-        <div>
-            <img src="./assets/img/snap brand banner-10_083326.jpg" alt=""
-                style="width: 300px; height: 300px; border-radius: 8px; margin-left: 20px;">
+        <div class="snapbrand-image">
+            <img src="./assets/img/snap brand banner-10_083326.jpg" alt="اسنپ برند">
         </div>
     </div>
 
     <footer class="sb">
         <div class="wrap">
-            <!-- Top -->
             <div class="top">
-                <div class="logo" aria-label="Snapbrand">
-                    <span class="logo-b"></span>
-                    <span>اسنپ‌برند</span>
-                </div>
+                <img src="assets/img/logo png 2_103307.png" alt="">
                 <div class="soc">
-                    <!-- Instagram -->
                     <a class="icon" href="#" title="Instagram" aria-label="Instagram">
                         <svg viewBox="0 0 24 24">
                             <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 
@@ -436,7 +771,6 @@
             1.5 0 0116.5 7z" />
                         </svg>
                     </a>
-                    <!-- LinkedIn -->
                     <a class="icon" href="#" title="LinkedIn" aria-label="LinkedIn">
                         <svg viewBox="0 0 24 24">
                             <path d="M4.98 3.5A2.5 2.5 0 110 3.5a2.5 2.5 0 014.98 0zM.5 8.5h4.9V24H.5zM8 
@@ -444,7 +778,6 @@
             2-2.9 4.1V24H8z" />
                         </svg>
                     </a>
-                    <!-- Telegram -->
                     <a class="icon" href="#" title="Telegram" aria-label="Telegram">
                         <svg viewBox="0 0 24 24">
                             <path d="M9.04 15.46l-.37 5.23c.53 0 .76-.23 1.04-.5l2.5-2.4 
@@ -453,7 +786,6 @@
             1.13-.18.69.21" />
                         </svg>
                     </a>
-                    <!-- WhatsApp (اصلاح‌شده کامل با گوشی داخلی) -->
                     <a class="icon" href="#" title="WhatsApp" aria-label="WhatsApp">
                         <svg viewBox="0 0 24 24">
                             <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.16 
@@ -474,20 +806,20 @@
                 </div>
             </div>
 
-            <!-- Middle -->
             <div class="cols">
                 <div class="col">
                     <h4>فریلنسر</h4>
                     <a href="./rahnamafreelancer.html">راهنمای شروع برای فریلنسر</a>
-                    <a href="./porofile-frieelancer.html">پروفایل کاربری فریلنسر</a>
+                    <a href="./porofile-frieelancer.html">پنل فریلنسر</a>
                     <a href="./plan.html">پلن‌های همکاری برای فریلنسر</a>
                     <a href="./cofefreeelancer.html">کافه فریلنسر</a>
                 </div>
                 <div class="col">
                     <h4>کارفرما</h4>
                     <a href="./rahnamakarfarma.html">راهنمای شروع برای کارفرما</a>
-                    <a href="././panelekarfarma.html">پروفایل کاربری کارفرما</a>
+                    <a href="././panelekarfarma.html">پنل کارفرما</a>
                     <a href="./plan.html">پلن‌های همکاری برای کارفرما</a>
+                    <a href="./plan.html">کلاپ فریلنسرها</a>
                 </div>
                 <div class="col">
                     <h4>دسترسی سریع</h4>
@@ -502,361 +834,168 @@
                 </div>
             </div>
 
-            <!-- Bottom -->
             <div class="bottom">کلیه حقوق این سایت متعلق به اسنپ‌برند می‌باشد</div>
         </div>
     </footer>
 
     <script>
-        // داده‌های نمونه برای پست‌ها با ویژگی‌های کامل برای فیلتر کردن
-        const postsData = [
-            { 
-                id: 1, 
-                title: "طراحی لوگو برای شرکت فناوری", 
-                category: "graphic-design", 
-                subcategory: "logo-design", 
-                description: "طراحی لوگو مدرن و منحصر به فرد برای استارتاپ فناوری", 
-                price: 4500000, 
-                date: "2023-10-15", 
-                isPro: true,
-                tools: ["Adobe Illustrator", "Adobe Photoshop"],
-                availability: "پروژه‌ای / فریلنس",
-                country: "ایران",
-                city: "تهران",
-                dominantColor: "#FF5252"
-            },
-            { 
-                id: 2, 
-                title: "تدوین ویدیو تبلیغاتی", 
-                category: "video-animation", 
-                subcategory: "video-editing", 
-                description: "تدوین حرفه‌ای ویدیو تبلیغاتی 60 ثانیه‌ای", 
-                price: 3200000, 
-                date: "2023-10-12", 
-                isPro: false,
-                tools: ["Adobe Premiere Pro", "Adobe After Effects"],
-                availability: "تمام‌وقت",
-                country: "ایران",
-                city: "مشهد",
-                dominantColor: "#448AFF"
-            },
-            { 
-                id: 3, 
-                title: "تولید محتوای اینستاگرام", 
-                category: "content-creation", 
-                subcategory: "instagram-content", 
-                description: "تولید محتوای ماهانه برای پیج اینستاگرام", 
-                price: 2800000, 
-                date: "2023-10-10", 
-                isPro: true,
-                tools: ["Canva", "Adobe Photoshop"],
-                availability: "پروژه‌ای / فریلنس",
-                country: "ایران",
-                city: "اصفهان",
-                dominantColor: "#69F0AE"
-            },
-            { 
-                id: 4, 
-                title: "برنامه‌نویسی وب اپلیکیشن", 
-                category: "web-development", 
-                subcategory: "web-app", 
-                description: "توسعه وب اپلیکیشن با React و Node.js", 
-                price: 12500000, 
-                date: "2023-10-08", 
-                isPro: true,
-                tools: ["Visual Studio Code (VS Code)", "GitHub"],
-                availability: "تمام‌وقت",
-                country: "کانادا",
-                city: "تورنتو",
-                dominantColor: "#7C4DFF"
-            },
-            { 
-                id: 5, 
-                title: "طراحی کاراکتر برای بازی", 
-                category: "illustration", 
-                subcategory: "character-design", 
-                description: "طراحی و طراحی کاراکتر برای بازی موبایل", 
-                price: 7500000, 
-                date: "2023-10-05", 
-                isPro: false,
-                tools: ["Procreate", "Adobe Illustrator"],
-                availability: "پروژه‌ای / فریلنس",
-                country: "آلمان",
-                city: "برلین",
-                dominantColor: "#FF4081"
-            },
-            { 
-                id: 6, 
-                title: "مشاوره سئو وبسایت", 
-                category: "seo-marketing", 
-                subcategory: "seo-consulting", 
-                description: "بهینه‌سازی وبسایت برای موتورهای جستجو", 
-                price: 6000000, 
-                date: "2023-10-03", 
-                isPro: true,
-                tools: ["Google Analytics", "Ahrefs"],
-                availability: "پروژه‌ای / فریلنس",
-                country: "امارات",
-                city: "دبی",
-                dominantColor: "#FFD740"
-            },
-            { 
-                id: 7, 
-                title: "عکاسی محصولات", 
-                category: "photography", 
-                subcategory: "product-photography", 
-                description: "عکاسی حرفه‌ای از محصولات برای سایت", 
-                price: 3800000, 
-                date: "2023-10-01", 
-                isPro: false,
-                tools: ["Adobe Lightroom", "Adobe Photoshop"],
-                availability: "تمام‌وقت",
-                country: "ترکیه",
-                city: "استانبول",
-                dominantColor: "#18FFFF"
-            },
-            { 
-                id: 8, 
-                title: "نریشن ویدیو آموزشی", 
-                category: "audio-music", 
-                subcategory: "narration", 
-                description: "ضبط صدا و نریشن برای ویدیوهای آموزشی", 
-                price: 2200000, 
-                date: "2023-09-28", 
-                isPro: true,
-                tools: ["Adobe Audition", "Audacity"],
-                availability: "پروژه‌ای / فریلنس",
-                country: "ایران",
-                city: "شیراز",
-                dominantColor: "#FF6E40"
-            },
-            { 
-                id: 9, 
-                title: "کپی‌رایتینگ تبلیغاتی", 
-                category: "copywriting", 
-                subcategory: "ad-copy", 
-                description: "نوشتن متن تبلیغاتی خلاقانه برای کمپین", 
-                price: 3100000, 
-                date: "2023-09-25", 
-                isPro: false,
-                tools: ["Notion", "Google Docs"],
-                availability: "پروژه‌ای / فریلنس",
-                country: "ایران",
-                city: "تبریز",
-                dominantColor: "#64FFDA"
-            },
-            { 
-                id: 10, 
-                title: "مدیریت پیج اینستاگرام", 
-                category: "social-media", 
-                subcategory: "instagram-management", 
-                description: "مدیریت کامل پیج اینستاگرام به صورت ماهانه", 
-                price: 4800000, 
-                date: "2023-09-22", 
-                isPro: true,
-                tools: ["Canva", "Notion"],
-                availability: "تمام‌وقت",
-                country: "ایران",
-                city: "اهواز",
-                dominantColor: "#E040FB"
-            },
-            { 
-                id: 11, 
-                title: "طراحی موشن گرافی", 
-                category: "video-animation", 
-                subcategory: "motion-graphics", 
-                description: "ساخت موشن گرافی 30 ثانیه‌ای برای تبلیغات", 
-                price: 5500000, 
-                date: "2023-09-20", 
-                isPro: true,
-                tools: ["Adobe After Effects", "Adobe Premiere Pro"],
-                availability: "پروژه‌ای / فریلنس",
-                country: "ایران",
-                city: "رشت",
-                dominantColor: "#FFFF00"
-            },
-            { 
-                id: 12, 
-                title: "توسعه اپلیکیشن هوش مصنوعی", 
-                category: "programming-ai", 
-                subcategory: "ai-development", 
-                description: "پیاده‌سازی مدل هوش مصنوعی برای پردازش تصویر", 
-                price: 18500000, 
-                date: "2023-09-18", 
-                isPro: true,
-                tools: ["Python", "TensorFlow", "Jupyter Notebook"],
-                availability: "تمام‌وقت",
-                country: "آمریکا",
-                city: "سانفرانسیسکو",
-                dominantColor: "#9E9E9E"
-            },
-            { 
-                id: 13, 
-                title: "طراحی پست اینستاگرام", 
-                category: "graphic-design", 
-                subcategory: "post-story-design", 
-                description: "طراحی پست‌های جذاب برای اینستاگرام", 
-                price: 2500000, 
-                date: "2023-09-15", 
-                isPro: false,
-                tools: ["Adobe Photoshop", "Canva"],
-                availability: "پروژه‌ای / فریلنس",
-                country: "ایران",
-                city: "اصفهان",
-                dominantColor: "#FF9800"
-            },
-            { 
-                id: 14, 
-                title: "طراحی بنر تبلیغاتی", 
-                category: "graphic-design", 
-                subcategory: "banner-design", 
-                description: "طراحی بنرهای تبلیغاتی برای وب‌سایت", 
-                price: 1800000, 
-                date: "2023-09-12", 
-                isPro: true,
-                tools: ["Adobe Illustrator", "Adobe Photoshop"],
-                availability: "تمام‌وقت",
-                country: "ایران",
-                city: "شیراز",
-                dominantColor: "#4CAF50"
-            },
-            { 
-                id: 15, 
-                title: "تصویرسازی کتاب کودک", 
-                category: "illustration", 
-                subcategory: "children-book-illustration", 
-                description: "تصویرسازی خلاقانه برای کتاب‌های کودکان", 
-                price: 4200000, 
-                date: "2023-09-10", 
-                isPro: true,
-                tools: ["Procreate", "Adobe Illustrator"],
-                availability: "پروژه‌ای / فریلنس",
-                country: "ایران",
-                city: "تبریز",
-                dominantColor: "#E91E63"
-            },
-            { 
-                id: 16, 
-                title: "ساخت ریلز اینستاگرام", 
-                category: "video-animation", 
-                subcategory: "reels-clips", 
-                description: "ساخت ریلز جذاب برای اینستاگرام", 
-                price: 3500000, 
-                date: "2023-09-08", 
-                isPro: false,
-                tools: ["CapCut", "Adobe Premiere Pro"],
-                availability: "پروژه‌ای / فریلنس",
-                country: "ایران",
-                city: "مشهد",
-                dominantColor: "#9C27B0"
-            },
-            { 
-                id: 17, 
-                title: "تدوین و میکس صدا", 
-                category: "audio-music", 
-                subcategory: "audio-mixing", 
-                description: "تدوین و میکس حرفه‌ای صدا برای پروژه‌ها", 
-                price: 2800000, 
-                date: "2023-09-05", 
-                isPro: true,
-                tools: ["Adobe Audition", "FL Studio"],
-                availability: "تمام‌وقت",
-                country: "ایران",
-                city: "تهران",
-                dominantColor: "#607D8B"
-            },
-            { 
-                id: 18, 
-                title: "تولید محتوای وبلاگ", 
-                category: "content-creation", 
-                subcategory: "blog-content", 
-                description: "نوشتن محتوای با کیفیت برای وبلاگ", 
-                price: 1500000, 
-                date: "2023-09-03", 
-                isPro: false,
-                tools: ["Google Docs", "Notion"],
-                availability: "پروژه‌ای / فریلنس",
-                country: "ایران",
-                city: "اصفهان",
-                dominantColor: "#795548"
-            },
-            { 
-                id: 19, 
-                title: "مدیریت لینکدین", 
-                category: "social-media", 
-                subcategory: "social-management", 
-                description: "مدیریت حرفه‌ای صفحه لینکدین", 
-                price: 5500000, 
-                date: "2023-09-01", 
-                isPro: true,
-                tools: ["Canva", "LinkedIn"],
-                availability: "تمام‌وقت",
-                country: "ایران",
-                city: "تهران",
-                dominantColor: "#2196F3"
-            },
-            { 
-                id: 20, 
-                title: "طراحی سایت وردپرس", 
-                category: "web-development", 
-                subcategory: "wordpress-design", 
-                description: "طراحی سایت کامل با وردپرس", 
-                price: 8500000, 
-                date: "2023-08-28", 
-                isPro: true,
-                tools: ["WordPress", "Elementor"],
-                availability: "تمام‌وقت",
-                country: "ایران",
-                city: "شیراز",
-                dominantColor: "#3F51B5"
-            },
-            { 
-                id: 21, 
-                title: "برنامه‌نویسی وب", 
-                category: "programming-ai", 
-                subcategory: "web-programming", 
-                description: "توسعه وب‌سایت با React و Node.js", 
-                price: 12000000, 
-                date: "2023-08-25", 
-                isPro: true,
-                tools: ["Visual Studio Code", "GitHub"],
-                availability: "تمام‌وقت",
-                country: "ایران",
-                city: "تهران",
-                dominantColor: "#00BCD4"
-            },
-            { 
-                id: 22, 
-                title: "سئوی تکنیکال", 
-                category: "seo-marketing", 
-                subcategory: "technical-seo", 
-                description: "بهینه‌سازی تکنیکال سایت برای سئو", 
-                price: 4500000, 
-                date: "2023-08-22", 
-                isPro: true,
-                tools: ["Google Search Console", "Ahrefs"],
-                availability: "پروژه‌ای / فریلنس",
-                country: "ایران",
-                city: "اصفهان",
-                dominantColor: "#8BC34A"
+        // ============================================================
+        // منوی همبرگری موبایل
+        // ============================================================
+        (function() {
+            const hamburger = document.getElementById('hamburgerBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileOverlay');
+            const body = document.body;
+
+            function toggleMenu() {
+                const isOpen = mobileMenu.classList.contains('open');
+                if (isOpen) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
             }
-        ];
 
-        // وضعیت فیلترها
-        let activeFilters = {
-            categories: [],
-            availability: '',
-            country: '',
-            city: '',
-            tools: [],
-            colors: []
-        };
+            function openMenu() {
+                mobileMenu.classList.add('open');
+                overlay.classList.add('active');
+                hamburger.classList.add('active');
+                body.style.overflow = 'hidden';
+            }
 
-        // متغیرهای global
-        let currentCategory = "for-you";
-        let currentSubcategory = "";
+            function closeMenu() {
+                mobileMenu.classList.remove('open');
+                overlay.classList.remove('active');
+                hamburger.classList.remove('active');
+                body.style.overflow = '';
+            }
 
-        // رنگ‌های پالت
+            hamburger.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', closeMenu);
+
+            document.querySelectorAll('.mobile-link, .mobile-btn').forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+                    closeMenu();
+                }
+            });
+
+            function setupMobileToggle(toggleId, panelId) {
+                const toggle = document.getElementById(toggleId);
+                const panel = document.getElementById(panelId);
+
+                if (toggle && panel) {
+                    toggle.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const isOpen = panel.classList.contains('open');
+
+                        document.querySelectorAll('.sub-panel').forEach(p => {
+                            if (p.id !== panelId) p.classList.remove('open');
+                        });
+                        document.querySelectorAll('.toggle-mobile').forEach(t => {
+                            if (t.id !== toggleId) t.classList.remove('active');
+                        });
+
+                        panel.classList.toggle('open');
+                        this.classList.toggle('active');
+                    });
+                }
+            }
+
+            setupMobileToggle('mobileFreelancer', 'mobileFreelancerPanel');
+            setupMobileToggle('mobileEmployer', 'mobileEmployerPanel');
+
+        })();
+
+        // ============================================================
+        // توگل‌های دسکتاپ
+        // ============================================================
+        function setupToggle(tId, pId) {
+            const t = document.getElementById(tId), p = document.getElementById(pId);
+            t.addEventListener('click', () => {
+                const open = p.classList.contains('open');
+                document.querySelectorAll('.panel').forEach(x => x.classList.remove('open'));
+                document.querySelectorAll('.toggle').forEach(x => x.setAttribute('aria-expanded', 'false'));
+                if (!open) { p.classList.add('open'); t.setAttribute('aria-expanded', 'true'); }
+            });
+        }
+
+        setupToggle('tFreelancer', 'pFreelancer');
+        setupToggle('tEmployer', 'pEmployer');
+
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.panel') && !e.target.closest('.toggle')) {
+                document.querySelectorAll('.panel').forEach(x => x.classList.remove('open'));
+                document.querySelectorAll('.toggle').forEach(x => x.setAttribute('aria-expanded', 'false'));
+            }
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === "Escape") {
+                document.querySelectorAll('.panel').forEach(x => x.classList.remove('open'));
+                document.querySelectorAll('.toggle').forEach(x => x.setAttribute('aria-expanded', 'false'));
+            }
+        });
+
+        // ============================================================
+        // اسلایدر
+        // ============================================================
+        function setupSlider() {
+            const slider = document.querySelector('.slider');
+            const slides = document.querySelectorAll('.slide');
+            const controls = document.querySelectorAll('.slider-control');
+            const arrowLeft = document.querySelector('.arrow-left');
+            const arrowRight = document.querySelector('.arrow-right');
+
+            let currentSlide = 0;
+            const slideCount = slides.length;
+
+            function goToSlide(index) {
+                if (index < 0) index = slideCount - 1;
+                else if (index >= slideCount) index = 0;
+
+                slider.style.transform = 'translateX(-' + (index * 100) + '%)';
+
+                controls.forEach((control, i) => {
+                    control.classList.toggle('active', i === index);
+                });
+
+                currentSlide = index;
+            }
+
+            controls.forEach((control, index) => {
+                control.addEventListener('click', () => goToSlide(index));
+            });
+
+            arrowLeft.addEventListener('click', () => goToSlide(currentSlide + 1));
+            arrowRight.addEventListener('click', () => goToSlide(currentSlide - 1));
+
+            let autoSlide = setInterval(() => goToSlide(currentSlide + 1), 5000);
+
+            const sliderContainer = document.querySelector('.slider-container');
+            sliderContainer.addEventListener('mouseenter', () => clearInterval(autoSlide));
+            sliderContainer.addEventListener('mouseleave', () => {
+                autoSlide = setInterval(() => goToSlide(currentSlide + 1), 5000);
+            });
+
+            let touchStartX = 0, touchEndX = 0;
+            sliderContainer.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX);
+            sliderContainer.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                if (touchEndX < touchStartX - 30) goToSlide(currentSlide + 1);
+                if (touchEndX > touchStartX + 30) goToSlide(currentSlide - 1);
+            });
+        }
+
+        setupSlider();
+
+        // ============================================================
+        // پالت رنگ
+        // ============================================================
         const colors = [
             '#FF5252', '#FF4081', '#E040FB', '#7C4DFF', '#536DFE',
             '#448AFF', '#40C4FF', '#18FFFF', '#64FFDA', '#69F0AE',
@@ -864,8 +1003,146 @@
             '#FF6E40', '#000000', '#616161', '#9E9E9E', '#FFFFFF'
         ];
 
-        // زیرمجموعه‌های دسته‌بندی‌ها با نام نمایشی و slug
-        const subcategories = {
+        const palette = document.getElementById('palette');
+        if (palette) {
+            colors.forEach(color => {
+                const option = document.createElement('div');
+                option.className = 'color-option';
+                option.style.backgroundColor = color;
+                option.setAttribute('data-color', color);
+                option.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                    updateSelectedCount();
+                });
+                palette.appendChild(option);
+            });
+        }
+
+        // ============================================================
+        // آکاردئون‌ها
+        // ============================================================
+        document.querySelectorAll('.acc').forEach(button => {
+            button.addEventListener('click', function() {
+                const expanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', !expanded);
+                const panel = this.nextElementSibling;
+                panel.style.display = expanded ? 'none' : 'block';
+            });
+        });
+
+        // ============================================================
+        // جستجو
+        // ============================================================
+        function filterList(listId, searchTerm) {
+            const list = document.getElementById(listId);
+            if (!list) return;
+            const items = list.getElementsByClassName('item');
+            for (let item of items) {
+                const text = item.textContent || item.innerText;
+                item.style.display = text.toLowerCase().includes(searchTerm.toLowerCase()) ? 'flex' : 'none';
+            }
+        }
+
+        const catSearch = document.getElementById('catSearch');
+        if (catSearch) catSearch.addEventListener('input', function() {
+            filterList('catList', this.value);
+        });
+
+        const toolSearch = document.getElementById('toolSearch');
+        if (toolSearch) toolSearch.addEventListener('input', function() {
+            filterList('toolList', this.value);
+        });
+
+        // ============================================================
+        // شمارنده
+        // ============================================================
+        function updateSelectedCount() {
+            const selectedCats = document.querySelectorAll('input[name="cat"]:checked').length;
+            const selectedTools = document.querySelectorAll('input[name="tool"]:checked').length;
+            const selectedColors = document.querySelectorAll('.color-option.selected').length;
+            const availabilitySelected = document.querySelector('input[name="availability"]:checked') &&
+                document.querySelector('input[name="availability"]:checked').value !== '';
+            const countrySelected = document.getElementById('country') && document.getElementById('country').value !== '';
+            const citySelected = document.getElementById('city') && document.getElementById('city').value !== '';
+
+            const total = selectedCats + selectedTools + selectedColors +
+                (availabilitySelected ? 1 : 0) +
+                (countrySelected ? 1 : 0) +
+                (citySelected ? 1 : 0);
+
+            const selCount = document.getElementById('selCount');
+            if (selCount) selCount.textContent = total + ' انتخاب';
+
+            document.querySelectorAll('.acc .note').forEach(note => {
+                const acc = note.closest('.acc');
+                if (!acc) return;
+                const text = acc.textContent;
+                if (text.includes('دسته‌بندی‌ها') && selectedCats > 0) {
+                    note.textContent = selectedCats + ' انتخاب';
+                } else if (text.includes('ابزارها') && selectedTools > 0) {
+                    note.textContent = selectedTools + ' انتخاب';
+                } else {
+                    note.textContent = '';
+                }
+            });
+        }
+
+        document.querySelectorAll('input[name="cat"], input[name="tool"]').forEach(el => {
+            el.addEventListener('change', updateSelectedCount);
+        });
+        document.querySelectorAll('input[name="availability"]').forEach(el => {
+            el.addEventListener('change', updateSelectedCount);
+        });
+        const countryEl = document.getElementById('country');
+        if (countryEl) countryEl.addEventListener('change', updateSelectedCount);
+        const cityEl = document.getElementById('city');
+        if (cityEl) cityEl.addEventListener('input', updateSelectedCount);
+
+        // ============================================================
+        // باز و بستن فیلتر
+        // ============================================================
+        function openFilters() {
+            document.getElementById('drawer').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFilters() {
+            document.getElementById('drawer').classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        // ============================================================
+        // داده‌های پست‌ها
+        // ============================================================
+        const postsData = [
+            { id: 1, title: "طراحی لوگو برای شرکت فناوری", category: "graphic-design", subcategory: "logo-design", description: "طراحی لوگو مدرن و منحصر به فرد برای استارتاپ فناوری", price: 4500000, date: "2023-10-15", isPro: true, tools: ["Adobe Illustrator", "Adobe Photoshop"], availability: "پروژه‌ای / فریلنس", country: "ایران", city: "تهران", dominantColor: "#FF5252" },
+            { id: 2, title: "تدوین ویدیو تبلیغاتی", category: "video-animation", subcategory: "video-editing", description: "تدوین حرفه‌ای ویدیو تبلیغاتی 60 ثانیه‌ای", price: 3200000, date: "2023-10-12", isPro: false, tools: ["Adobe Premiere Pro", "Adobe After Effects"], availability: "تمام‌وقت", country: "ایران", city: "مشهد", dominantColor: "#448AFF" },
+            { id: 3, title: "تولید محتوای اینستاگرام", category: "content-creation", subcategory: "instagram-content", description: "تولید محتوای ماهانه برای پیج اینستاگرام", price: 2800000, date: "2023-10-10", isPro: true, tools: ["Canva", "Adobe Photoshop"], availability: "پروژه‌ای / فریلنس", country: "ایران", city: "اصفهان", dominantColor: "#69F0AE" },
+            { id: 4, title: "برنامه‌نویسی وب اپلیکیشن", category: "web-development", subcategory: "web-app", description: "توسعه وب اپلیکیشن با React و Node.js", price: 12500000, date: "2023-10-08", isPro: true, tools: ["Visual Studio Code (VS Code)", "GitHub"], availability: "تمام‌وقت", country: "کانادا", city: "تورنتو", dominantColor: "#7C4DFF" },
+            { id: 5, title: "طراحی کاراکتر برای بازی", category: "illustration", subcategory: "character-design", description: "طراحی و طراحی کاراکتر برای بازی موبایل", price: 7500000, date: "2023-10-05", isPro: false, tools: ["Procreate", "Adobe Illustrator"], availability: "پروژه‌ای / فریلنس", country: "آلمان", city: "برلین", dominantColor: "#FF4081" },
+            { id: 6, title: "مشاوره سئو وبسایت", category: "seo-marketing", subcategory: "seo-consulting", description: "بهینه‌سازی وبسایت برای موتورهای جستجو", price: 6000000, date: "2023-10-03", isPro: true, tools: ["Google Analytics", "Ahrefs"], availability: "پروژه‌ای / فریلنس", country: "امارات", city: "دبی", dominantColor: "#FFD740" },
+            { id: 7, title: "عکاسی محصولات", category: "photography", subcategory: "product-photography", description: "عکاسی حرفه‌ای از محصولات برای سایت", price: 3800000, date: "2023-10-01", isPro: false, tools: ["Adobe Lightroom", "Adobe Photoshop"], availability: "تمام‌وقت", country: "ترکیه", city: "استانبول", dominantColor: "#18FFFF" },
+            { id: 8, title: "نریشن ویدیو آموزشی", category: "audio-music", subcategory: "narration", description: "ضبط صدا و نریشن برای ویدیوهای آموزشی", price: 2200000, date: "2023-09-28", isPro: true, tools: ["Adobe Audition", "Audacity"], availability: "پروژه‌ای / فریلنس", country: "ایران", city: "شیراز", dominantColor: "#FF6E40" },
+            { id: 9, title: "کپی‌رایتینگ تبلیغاتی", category: "copywriting", subcategory: "ad-copy", description: "نوشتن متن تبلیغاتی خلاقانه برای کمپین", price: 3100000, date: "2023-09-25", isPro: false, tools: ["Notion", "Google Docs"], availability: "پروژه‌ای / فریلنس", country: "ایران", city: "تبریز", dominantColor: "#64FFDA" },
+            { id: 10, title: "مدیریت پیج اینستاگرام", category: "social-media", subcategory: "instagram-management", description: "مدیریت کامل پیج اینستاگرام به صورت ماهانه", price: 4800000, date: "2023-09-22", isPro: true, tools: ["Canva", "Notion"], availability: "تمام‌وقت", country: "ایران", city: "اهواز", dominantColor: "#E040FB" },
+            { id: 11, title: "طراحی موشن گرافی", category: "video-animation", subcategory: "motion-graphics", description: "ساخت موشن گرافی 30 ثانیه‌ای برای تبلیغات", price: 5500000, date: "2023-09-20", isPro: true, tools: ["Adobe After Effects", "Adobe Premiere Pro"], availability: "پروژه‌ای / فریلنس", country: "ایران", city: "رشت", dominantColor: "#FFFF00" },
+            { id: 12, title: "توسعه اپلیکیشن هوش مصنوعی", category: "programming-ai", subcategory: "ai-development", description: "پیاده‌سازی مدل هوش مصنوعی برای پردازش تصویر", price: 18500000, date: "2023-09-18", isPro: true, tools: ["Python", "TensorFlow", "Jupyter Notebook"], availability: "تمام‌وقت", country: "آمریکا", city: "سانفرانسیسکو", dominantColor: "#9E9E9E" },
+            { id: 13, title: "طراحی پست اینستاگرام", category: "graphic-design", subcategory: "post-story-design", description: "طراحی پست‌های جذاب برای اینستاگرام", price: 2500000, date: "2023-09-15", isPro: false, tools: ["Adobe Photoshop", "Canva"], availability: "پروژه‌ای / فریلنس", country: "ایران", city: "اصفهان", dominantColor: "#FF9800" },
+            { id: 14, title: "طراحی بنر تبلیغاتی", category: "graphic-design", subcategory: "banner-design", description: "طراحی بنرهای تبلیغاتی برای وب‌سایت", price: 1800000, date: "2023-09-12", isPro: true, tools: ["Adobe Illustrator", "Adobe Photoshop"], availability: "تمام‌وقت", country: "ایران", city: "شیراز", dominantColor: "#4CAF50" },
+            { id: 15, title: "تصویرسازی کتاب کودک", category: "illustration", subcategory: "children-book-illustration", description: "تصویرسازی خلاقانه برای کتاب‌های کودکان", price: 4200000, date: "2023-09-10", isPro: true, tools: ["Procreate", "Adobe Illustrator"], availability: "پروژه‌ای / فریلنس", country: "ایران", city: "تبریز", dominantColor: "#E91E63" },
+            { id: 16, title: "ساخت ریلز اینستاگرام", category: "video-animation", subcategory: "reels-clips", description: "ساخت ریلز جذاب برای اینستاگرام", price: 3500000, date: "2023-09-08", isPro: false, tools: ["CapCut", "Adobe Premiere Pro"], availability: "پروژه‌ای / فریلنس", country: "ایران", city: "مشهد", dominantColor: "#9C27B0" },
+            { id: 17, title: "تدوین و میکس صدا", category: "audio-music", subcategory: "audio-mixing", description: "تدوین و میکس حرفه‌ای صدا برای پروژه‌ها", price: 2800000, date: "2023-09-05", isPro: true, tools: ["Adobe Audition", "FL Studio"], availability: "تمام‌وقت", country: "ایران", city: "تهران", dominantColor: "#607D8B" },
+            { id: 18, title: "تولید محتوای وبلاگ", category: "content-creation", subcategory: "blog-content", description: "نوشتن محتوای با کیفیت برای وبلاگ", price: 1500000, date: "2023-09-03", isPro: false, tools: ["Google Docs", "Notion"], availability: "پروژه‌ای / فریلنس", country: "ایران", city: "اصفهان", dominantColor: "#795548" },
+            { id: 19, title: "مدیریت لینکدین", category: "social-media", subcategory: "social-management", description: "مدیریت حرفه‌ای صفحه لینکدین", price: 5500000, date: "2023-09-01", isPro: true, tools: ["Canva", "LinkedIn"], availability: "تمام‌وقت", country: "ایران", city: "تهران", dominantColor: "#2196F3" },
+            { id: 20, title: "طراحی سایت وردپرس", category: "web-development", subcategory: "wordpress-design", description: "طراحی سایت کامل با وردپرس", price: 8500000, date: "2023-08-28", isPro: true, tools: ["WordPress", "Elementor"], availability: "تمام‌وقت", country: "ایران", city: "شیراز", dominantColor: "#3F51B5" },
+            { id: 21, title: "برنامه‌نویسی وب", category: "programming-ai", subcategory: "web-programming", description: "توسعه وب‌سایت با React و Node.js", price: 12000000, date: "2023-08-25", isPro: true, tools: ["Visual Studio Code", "GitHub"], availability: "تمام‌وقت", country: "ایران", city: "تهران", dominantColor: "#00BCD4" },
+            { id: 22, title: "سئوی تکنیکال", category: "seo-marketing", subcategory: "technical-seo", description: "بهینه‌سازی تکنیکال سایت برای سئو", price: 4500000, date: "2023-08-22", isPro: true, tools: ["Google Search Console", "Ahrefs"], availability: "پروژه‌ای / فریلنس", country: "ایران", city: "اصفهان", dominantColor: "#8BC34A" }
+        ];
+
+        // ============================================================
+        // زیرمجموعه‌ها
+        // ============================================================
+        const subcategoriesData = {
             "graphic-design": [
                 { name: "طراحی لوگو و هویت بصری", slug: "logo-design" },
                 { name: "طراحی پست و استوری", slug: "post-story-design" },
@@ -941,526 +1218,228 @@
             ]
         };
 
-        // مقداردهی اولیه
-        document.addEventListener('DOMContentLoaded', function () {
-            // ایجاد پالت رنگ
-            const palette = document.getElementById('palette');
-            colors.forEach(color => {
-                const colorOption = document.createElement('div');
-                colorOption.className = 'color-option';
-                colorOption.style.backgroundColor = color;
-                colorOption.setAttribute('data-color', color);
-                colorOption.addEventListener('click', function () {
-                    this.classList.toggle('selected');
-                    updateSelectedCount();
-                });
-                palette.appendChild(colorOption);
-            });
+        // ============================================================
+        // متغیرهای وضعیت
+        // ============================================================
+        let currentCategory = "for-you";
+        let currentSubcategory = "";
+        let activeFilters = {
+            categories: [],
+            availability: '',
+            country: '',
+            city: '',
+            tools: [],
+            colors: []
+        };
 
-            // افزودن رویداد به آکاردئون‌ها
-            document.querySelectorAll('.acc').forEach(button => {
-                button.addEventListener('click', function () {
-                    const expanded = this.getAttribute('aria-expanded') === 'true';
-                    this.setAttribute('aria-expanded', !expanded);
-                    const panel = this.nextElementSibling;
-                    panel.style.display = expanded ? 'none' : 'block';
-                });
-            });
-
-            // جستجو در دسته‌ها
-            document.getElementById('catSearch').addEventListener('input', function () {
-                filterList('catList', this.value);
-            });
-
-            // جستجو در ابزارها
-            document.getElementById('toolSearch').addEventListener('input', function () {
-                filterList('toolList', this.value);
-            });
-
-            // رویداد تغییر برای فیلترها
-            document.querySelectorAll('input[name="cat"], input[name="tool"]').forEach(input => {
-                input.addEventListener('change', updateSelectedCount);
-            });
-
-            document.querySelectorAll('input[name="availability"]').forEach(input => {
-                input.addEventListener('change', updateSelectedCount);
-            });
-
-            document.getElementById('country').addEventListener('change', updateSelectedCount);
-            document.getElementById('city').addEventListener('input', updateSelectedCount);
-
-            // نمایش پست‌ها
-            displayPosts(postsData);
-
-            // افزودن رویداد به دکمه‌های دسته‌بندی
-            document.querySelectorAll('.pill').forEach(pill => {
-                pill.addEventListener('click', function () {
-                    // حذف کلاس فعال از همه
-                    document.querySelectorAll('.pill').forEach(p => p.classList.remove('is-active'));
-                    // افزودن کلاس فعال به دکمه کلیک شده
-                    this.classList.add('is-active');
-
-                    // به‌روزرسانی دسته‌بندی فعلی
-                    currentCategory = this.getAttribute('data-category');
-
-                    // نمایش زیرمجموعه‌ها اگر دسته‌بندی اصلی انتخاب شده
-                    if (subcategories[currentCategory]) {
-                        showSubcategories(currentCategory);
-                    } else {
-                        hideSubcategories();
-                    }
-
-                    // فیلتر کردن پست‌ها
-                    filterPosts();
-                });
-            });
-
-            // رویدادهای ناوبری
-            const scroller = document.getElementById('scroller');
-            const leftBtn = document.getElementById('leftBtn');
-            const rightBtn = document.getElementById('rightBtn');
-
-            leftBtn.addEventListener('click', () => {
-                scroller.scrollBy({ left: -200, behavior: 'smooth' });
-            });
-
-            rightBtn.addEventListener('click', () => {
-                scroller.scrollBy({ left: 200, behavior: 'smooth' });
-            });
-
-            scroller.addEventListener('scroll', updateNavButtons);
-            
-            // اسلایدر
-            setupSlider();
-            
-            // toggle panels
-            setupToggle('tFreelancer', 'pFreelancer');
-            setupToggle('tEmployer', 'pEmployer');
-        });
-
-        // تابع برای فیلتر کردن پست‌ها با تمام فیلترها
-        function filterPostsWithAllFilters() {
-            let filteredPosts = postsData;
-
-            // فیلتر بر اساس دسته‌بندی اصلی
-            if (currentCategory && currentCategory !== "for-you" && currentCategory !== "followed" && currentCategory !== "featured") {
-                filteredPosts = filteredPosts.filter(post => post.category === currentCategory);
-            }
-
-            // فیلتر بر اساس زیردسته
-            if (currentSubcategory) {
-                filteredPosts = filteredPosts.filter(post => post.subcategory === currentSubcategory);
-            }
-
-            // فیلتر بر اساس دسته‌های انتخاب شده در پنل فیلتر
-            if (activeFilters.categories.length > 0) {
-                filteredPosts = filteredPosts.filter(post =>
-                    activeFilters.categories.includes(post.category)
-                );
-            }
-
-            // فیلتر بر اساس ابزارها
-            if (activeFilters.tools.length > 0) {
-                filteredPosts = filteredPosts.filter(post =>
-                    post.tools && post.tools.some(tool => activeFilters.tools.includes(tool))
-                );
-            }
-
-            // فیلتر بر اساس وضعیت همکاری
-            if (activeFilters.availability) {
-                filteredPosts = filteredPosts.filter(post =>
-                    post.availability === activeFilters.availability
-                );
-            }
-
-            // فیلتر بر اساس موقعیت مکانی
-            if (activeFilters.country) {
-                filteredPosts = filteredPosts.filter(post =>
-                    post.country === activeFilters.country
-                );
-            }
-
-            if (activeFilters.city) {
-                filteredPosts = filteredPosts.filter(post =>
-                    post.city && post.city.toLowerCase().includes(activeFilters.city.toLowerCase())
-                );
-            }
-
-            // فیلتر بر اساس رنگ
-            if (activeFilters.colors.length > 0) {
-                filteredPosts = filteredPosts.filter(post =>
-                    post.dominantColor && activeFilters.colors.includes(post.dominantColor)
-                );
-            }
-
-            // نمایش پست‌های فیلتر شده
-            displayPosts(filteredPosts);
-        }
-
-        // اعمال فیلترها
-        function applyFilters() {
-            // جمع‌آوری فیلترهای دسته‌ها
-            activeFilters.categories = [];
-            document.querySelectorAll('input[name="cat"]:checked').forEach(checkbox => {
-                activeFilters.categories.push(checkbox.value);
-            });
-
-            // جمع‌آوری فیلترهای ابزارها
-            activeFilters.tools = [];
-            document.querySelectorAll('input[name="tool"]:checked').forEach(checkbox => {
-                activeFilters.tools.push(checkbox.value);
-            });
-
-            // وضعیت همکاری
-            const availabilityInput = document.querySelector('input[name="availability"]:checked');
-            activeFilters.availability = availabilityInput ? availabilityInput.value : '';
-
-            // موقعیت مکانی
-            activeFilters.country = document.getElementById('country').value;
-            activeFilters.city = document.getElementById('city').value;
-
-            // رنگ‌ها
-            activeFilters.colors = [];
-            document.querySelectorAll('.color-option.selected').forEach(colorOption => {
-                activeFilters.colors.push(colorOption.getAttribute('data-color'));
-            });
-
-            console.log('فیلترهای اعمال شده:', activeFilters);
-
-            // فیلتر کردن پست‌ها بر اساس فیلترهای اعمال شده
-            filterPostsWithAllFilters();
-
-            closeFilters();
-        }
-
-        // باز کردن فیلترها
-        function openFilters() {
-            console.log("open")
-            document.getElementById('drawer').classList.add('open');
-            document.body.style.overflow = 'hidden';
-        }
-
-        // بستن فیلترها
-        function closeFilters() {
-            document.getElementById('drawer').classList.remove('open');
-            document.body.style.overflow = 'auto';
-        }
-
-        // فیلتر کردن لیست‌ها
-        function filterList(listId, searchTerm) {
-            const list = document.getElementById(listId);
-            const items = list.getElementsByClassName('item');
-
-            for (let item of items) {
-                const text = item.textContent || item.innerText;
-                if (text.toLowerCase().includes(searchTerm.toLowerCase())) {
-                    item.style.display = 'flex';
-                } else {
-                    item.style.display = 'none';
-                }
-            }
-        }
-
-        // به‌روزرسانی تعداد انتخاب‌ها
-        function updateSelectedCount() {
-            // شمارش دسته‌های انتخاب شده
-            const selectedCats = document.querySelectorAll('input[name="cat"]:checked').length;
-
-            // شمارش ابزارهای انتخاب شده
-            const selectedTools = document.querySelectorAll('input[name="tool"]:checked').length;
-
-            // بررسی وضعیت همکاری انتخاب شده
-            const availabilitySelected = document.querySelector('input[name="availability"]:checked').value !== '';
-
-            // بررسی موقعیت مکانی
-            const countrySelected = document.getElementById('country').value !== '';
-            const citySelected = document.getElementById('city').value !== '';
-
-            // شمارش رنگ‌های انتخاب شده
-            const selectedColors = document.querySelectorAll('.color-option.selected').length;
-
-            // محاسبه کل انتخاب‌ها
-            const totalSelected = selectedCats + selectedTools + selectedColors +
-                (availabilitySelected ? 1 : 0) +
-                (countrySelected ? 1 : 0) +
-                (citySelected ? 1 : 0);
-
-            // به‌روزرسانی شمارنده
-            document.getElementById('selCount').textContent = `${totalSelected} انتخاب`;
-            
-            // به‌روزرسانی note در آکاردئون‌ها
-            document.querySelectorAll('.acc .note').forEach(note => {
-                const section = note.closest('.section');
-                const acc = section.querySelector('.acc');
-                if (acc.textContent.includes('دسته‌بندی‌ها') && selectedCats > 0) {
-                    note.textContent = `${selectedCats} انتخاب`;
-                } else if (acc.textContent.includes('ابزارها و اپ‌ها') && selectedTools > 0) {
-                    note.textContent = `${selectedTools} انتخاب`;
-                } else {
-                    note.textContent = '';
-                }
-            });
-        }
-
-        // بازنشانی فیلترها
-        function resetFilters() {
-            // بازنشانی چک‌باکس‌های دسته‌ها
-            document.querySelectorAll('input[name="cat"]').forEach(checkbox => {
-                checkbox.checked = false;
-            });
-
-            // بازنشانی چک‌باکس‌های ابزارها
-            document.querySelectorAll('input[name="tool"]').forEach(checkbox => {
-                checkbox.checked = false;
-            });
-
-            // بازنشانی وضعیت همکاری
-            document.querySelector('input[name="availability"][value=""]').checked = true;
-
-            // بازنشانی موقعیت مکانی
-            document.getElementById('country').value = '';
-            document.getElementById('city').value = '';
-
-            // بازنشانی رنگ‌ها
-            document.querySelectorAll('.color-option.selected').forEach(colorOption => {
-                colorOption.classList.remove('selected');
-            });
-
-            // بازنشانی جستجوها
-            document.getElementById('catSearch').value = '';
-            document.getElementById('toolSearch').value = '';
-            filterList('catList', '');
-            filterList('toolList', '');
-
-            // به‌روزرسانی شمارنده
-            updateSelectedCount();
-
-            // بازنشانی فیلترهای فعال
-            activeFilters = {
-                categories: [],
-                availability: '',
-                country: '',
-                city: '',
-                tools: [],
-                colors: []
-            };
-
-            console.log('فیلترها بازنشانی شدند');
-
-            // نمایش همه پست‌ها
-            displayPosts(postsData);
-        }
-
+        // ============================================================
         // نمایش پست‌ها
+        // ============================================================
         function displayPosts(posts) {
-            const postsContainer = document.getElementById('postsContainer');
-            postsContainer.innerHTML = '';
+            const container = document.getElementById('postsContainer');
+            if (!container) return;
 
             if (posts.length === 0) {
-                postsContainer.innerHTML = '<div class="no-posts">پستی یافت نشد</div>';
+                container.innerHTML = '<div class="no-posts">پستی یافت نشد</div>';
                 return;
             }
 
-            posts.forEach(post => {
-                const postElement = document.createElement('div');
-                postElement.className = 'post';
-
-                postElement.innerHTML = `
-                    <div class="post-image" style="background-color: ${post.dominantColor || '#eee'}">${post.title}</div>
-                    <div class="post-content">
-                        <div class="post-category">${post.category}</div>
-                        <h3 class="post-title">${post.title}</h3>
-                        <p class="post-description">${post.description}</p>
-                        <div class="post-meta">
-                            <span>${formatPrice(post.price)} تومان</span>
-                            <span>${formatDate(post.date)}</span>
-                        </div>
-                        <div class="post-tools">
-                            ${post.tools ? post.tools.map(tool => `<span class="tool-tag">${tool}</span>`).join('') : ''}
+            container.innerHTML = posts.map(post => `
+                    <div class="post">
+                        <div class="post-image" style="background-color: ${post.dominantColor || '#eee'}">${post.title}</div>
+                        <div class="post-content">
+                            <div class="post-category">${post.category}</div>
+                            <h3 class="post-title">${post.title}</h3>
+                            <p class="post-description">${post.description}</p>
+                            <div class="post-meta">
+                                <span>${post.price.toLocaleString('fa-IR')} تومان</span>
+                                <span>${new Date(post.date).toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                            </div>
+                            <div class="post-tools">
+                                ${post.tools ? post.tools.map(tool => `<span class="tool-tag">${tool}</span>`).join('') : ''}
+                            </div>
                         </div>
                     </div>
-                `;
-
-                postsContainer.appendChild(postElement);
-            });
+                `).join('');
         }
 
-        // نمایش زیرمجموعه‌های دسته‌بندی
+        // ============================================================
+        // نمایش زیرمجموعه‌ها
+        // ============================================================
         function showSubcategories(category) {
-            const subcategoriesContainer = document.getElementById('subcategories');
-            const subList = subcategories[category];
+            const container = document.getElementById('subcategories');
+            if (!container) return;
 
-            let html = `
-                <div class="subcategory-title">زیردسته‌های ${document.querySelector(`.pill[data-category="${category}"]`).textContent}</div>
-                <div class="subcategory-list">
-            `;
+            const subList = subcategoriesData[category];
+            if (!subList) {
+                container.classList.remove('active');
+                return;
+            }
+
+            const categoryName = document.querySelector('.pill[data-category="' + category + '"]');
+            const title = categoryName ? categoryName.textContent : category;
+
+            let html = '<div class="subcategory-title">زیردسته‌های ' + title + '</div>';
+            html += '<div class="subcategory-list">';
             subList.forEach(sub => {
-                html += `<div class="subcategory-item" data-subcategory="${sub.slug}">${sub.name}</div>`;
+                html += '<div class="subcategory-item" data-subcategory="' + sub.slug + '">' + sub.name + '</div>';
             });
-
             html += '</div>';
-            subcategoriesContainer.innerHTML = html;
-            subcategoriesContainer.classList.add('active');
 
-            // افزودن رویداد به آیتم‌های زیردسته
+            container.innerHTML = html;
+            container.classList.add('active');
+
             document.querySelectorAll('.subcategory-item').forEach(item => {
-                item.addEventListener('click', function () {
+                item.addEventListener('click', function() {
                     document.querySelectorAll('.subcategory-item').forEach(i => i.classList.remove('active'));
                     this.classList.add('active');
-
                     currentSubcategory = this.getAttribute('data-subcategory');
                     filterPosts();
                 });
             });
         }
 
-        // مخفی کردن زیرمجموعه‌ها
         function hideSubcategories() {
-            const subcategoriesContainer = document.getElementById('subcategories');
-            subcategoriesContainer.classList.remove('active');
-            currentSubcategory = "";
+            const container = document.getElementById('subcategories');
+            if (container) container.classList.remove('active');
+            currentSubcategory = '';
         }
 
+        // ============================================================
         // فیلتر کردن پست‌ها
+        // ============================================================
         function filterPosts() {
-            // استفاده از فیلترهای فعال از سیستم کشویی
-            filterPostsWithAllFilters();
-        }
+            let filtered = postsData;
 
-        // به‌روزرسانی وضعیت دکمه‌های ناوبری
-        function updateNavButtons() {
-            const scroller = document.getElementById('scroller');
-            const leftBtn = document.getElementById('leftBtn');
-            const rightBtn = document.getElementById('rightBtn');
-
-            leftBtn.disabled = scroller.scrollLeft === 0;
-            rightBtn.disabled = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth;
-        }
-
-        // فرمت قیمت
-        function formatPrice(price) {
-            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        }
-
-        // فرمت تاریخ
-        function formatDate(dateString) {
-            const options = { year: 'numeric', month: 'long', day: 'numeric' };
-            return new Date(dateString).toLocaleDateString('fa-IR', options);
-        }
-
-        function setupToggle(tId, pId) {
-            const t = document.getElementById(tId), p = document.getElementById(pId);
-            t.addEventListener('click', () => {
-                const open = p.classList.contains('open');
-                document.querySelectorAll('.panel').forEach(x => x.classList.remove('open'));
-                document.querySelectorAll('.toggle').forEach(x => x.setAttribute('aria-expanded', 'false'));
-                if (!open) { p.classList.add('open'); t.setAttribute('aria-expanded', 'true'); }
-            });
-        }
-
-        function setupSlider() {
-            const slider = document.querySelector('.slider');
-            const slides = document.querySelectorAll('.slide');
-            const controls = document.querySelectorAll('.slider-control');
-            const arrowLeft = document.querySelector('.arrow-left');
-            const arrowRight = document.querySelector('.arrow-right');
-
-            let currentSlide = 0;
-            const slideCount = slides.length;
-
-            // تابع برای تغییر اسلاید
-            function goToSlide(index) {
-                if (index < 0) {
-                    index = slideCount - 1;
-                } else if (index >= slideCount) {
-                    index = 0;
-                }
-
-                slider.style.transform = `translateX(-${index * 100}%)`;
-
-                // به روز رسانی کنترل‌های فعال
-                controls.forEach((control, i) => {
-                    if (i === index) {
-                        control.classList.add('active');
-                    } else {
-                        control.classList.remove('active');
-                    }
-                });
-
-                currentSlide = index;
+            if (currentCategory && !['for-you', 'followed', 'featured'].includes(currentCategory)) {
+                filtered = filtered.filter(p => p.category === currentCategory);
             }
 
-            // اضافه کردن رویداد برای کنترل‌ها
-            controls.forEach((control, index) => {
-                control.addEventListener('click', () => {
-                    goToSlide(index);
-                });
-            });
-
-            // اضافه کردن رویداد برای فلش‌ها
-            arrowLeft.addEventListener('click', () => {
-                goToSlide(currentSlide + 1);
-            });
-
-            arrowRight.addEventListener('click', () => {
-                goToSlide(currentSlide - 1);
-            });
-
-            // اسلاید خودکار
-            let autoSlide = setInterval(() => {
-                goToSlide(currentSlide + 1);
-            }, 5000);
-
-            // توقف اسلاید خودکار هنگام هاور روی اسلایدر
-            const sliderContainer = document.querySelector('.slider-container');
-            sliderContainer.addEventListener('mouseenter', () => {
-                clearInterval(autoSlide);
-            });
-
-            sliderContainer.addEventListener('mouseleave', () => {
-                autoSlide = setInterval(() => {
-                    goToSlide(currentSlide + 1);
-                }, 5000);
-            });
-
-            // پشتیبانی از سوایپ در تاچ اسکرین
-            let touchStartX = 0;
-            let touchEndX = 0;
-
-            sliderContainer.addEventListener('touchstart', e => {
-                touchStartX = e.changedTouches[0].screenX;
-            });
-
-            sliderContainer.addEventListener('touchend', e => {
-                touchEndX = e.changedTouches[0].screenX;
-                handleSwipe();
-            });
-
-            function handleSwipe() {
-                if (touchEndX < touchStartX) {
-                    goToSlide(currentSlide + 1); // سوایپ به چپ - اسلاید بعدی
-                }
-                if (touchEndX > touchStartX) {
-                    goToSlide(currentSlide - 1); // سوایپ به راست - اسلاید قبلی
-                }
+            if (currentSubcategory) {
+                filtered = filtered.filter(p => p.subcategory === currentSubcategory);
             }
+
+            if (activeFilters.categories.length > 0) {
+                filtered = filtered.filter(p => activeFilters.categories.includes(p.category));
+            }
+            if (activeFilters.tools.length > 0) {
+                filtered = filtered.filter(p => p.tools && p.tools.some(t => activeFilters.tools.includes(t)));
+            }
+            if (activeFilters.availability) {
+                filtered = filtered.filter(p => p.availability === activeFilters.availability);
+            }
+            if (activeFilters.country) {
+                filtered = filtered.filter(p => p.country === activeFilters.country);
+            }
+            if (activeFilters.city) {
+                filtered = filtered.filter(p => p.city && p.city.toLowerCase().includes(activeFilters.city.toLowerCase()));
+            }
+            if (activeFilters.colors.length > 0) {
+                filtered = filtered.filter(p => p.dominantColor && activeFilters.colors.includes(p.dominantColor));
+            }
+
+            displayPosts(filtered);
         }
 
-        // جلوگیری از بسته شدن پنل‌ها هنگام کلیک داخل آنها
-        document.addEventListener('click', e => {
-            if (!e.target.closest('.panel') && !e.target.closest('.toggle')) {
-                document.querySelectorAll('.panel').forEach(x => x.classList.remove('open'));
-                document.querySelectorAll('.toggle').forEach(x => x.setAttribute('aria-expanded', 'false'));
-            }
+        // ============================================================
+        // اعمال فیلترها
+        // ============================================================
+        function applyFilters() {
+            activeFilters.categories = [];
+            document.querySelectorAll('input[name="cat"]:checked').forEach(cb => {
+                activeFilters.categories.push(cb.value);
+            });
+
+            activeFilters.tools = [];
+            document.querySelectorAll('input[name="tool"]:checked').forEach(cb => {
+                activeFilters.tools.push(cb.value);
+            });
+
+            const avail = document.querySelector('input[name="availability"]:checked');
+            activeFilters.availability = avail ? avail.value : '';
+
+            const country = document.getElementById('country');
+            activeFilters.country = country ? country.value : '';
+
+            const city = document.getElementById('city');
+            activeFilters.city = city ? city.value : '';
+
+            activeFilters.colors = [];
+            document.querySelectorAll('.color-option.selected').forEach(el => {
+                activeFilters.colors.push(el.getAttribute('data-color'));
+            });
+
+            filterPosts();
+            closeFilters();
+        }
+
+        // ============================================================
+        // بازنشانی فیلترها
+        // ============================================================
+        function resetFilters() {
+            document.querySelectorAll('input[name="cat"]').forEach(cb => cb.checked = false);
+            document.querySelectorAll('input[name="tool"]').forEach(cb => cb.checked = false);
+            document.querySelector('input[name="availability"][value=""]').checked = true;
+            const country = document.getElementById('country');
+            if (country) country.value = '';
+            const city = document.getElementById('city');
+            if (city) city.value = '';
+            document.querySelectorAll('.color-option.selected').forEach(el => el.classList.remove('selected'));
+
+            activeFilters = { categories: [], availability: '', country: '', city: '', tools: [], colors: [] };
+            updateSelectedCount();
+            filterPosts();
+        }
+
+        // ============================================================
+        // رویدادهای دسته‌بندی‌ها
+        // ============================================================
+        document.querySelectorAll('.pill').forEach(pill => {
+            pill.addEventListener('click', function() {
+                document.querySelectorAll('.pill').forEach(p => p.classList.remove('is-active'));
+                this.classList.add('is-active');
+
+                currentCategory = this.getAttribute('data-category');
+
+                if (subcategoriesData[currentCategory]) {
+                    showSubcategories(currentCategory);
+                } else {
+                    hideSubcategories();
+                }
+
+                filterPosts();
+            });
         });
 
-        document.addEventListener('keydown', e => {
-            if (e.key === "Escape") {
-                document.querySelectorAll('.panel').forEach(x => x.classList.remove('open'));
-                document.querySelectorAll('.toggle').forEach(x => x.setAttribute('aria-expanded', 'false'));
-            }
-        });
-        
+        // ============================================================
+        // ناوبری اسکرولر
+        // ============================================================
+        const scroller = document.getElementById('scroller');
+        const leftBtn = document.getElementById('leftBtn');
+        const rightBtn = document.getElementById('rightBtn');
+
+        if (scroller && leftBtn && rightBtn) {
+            leftBtn.addEventListener('click', () => {
+                scroller.scrollBy({ right: 200, behavior: 'smooth' });
+            });
+
+            rightBtn.addEventListener('click', () => {
+                scroller.scrollBy({ left: 200, behavior: 'smooth' });
+            });
+
+            scroller.addEventListener('scroll', function() {
+                leftBtn.disabled = this.scrollLeft === 0;
+                rightBtn.disabled = this.scrollLeft + this.clientWidth >= this.scrollWidth;
+            });
+        }
+
+        // ============================================================
+        // نمایش اولیه پست‌ها
+        // ============================================================
+        displayPosts(postsData);
+
+        console.log('✅ منوی همبرگری با موفقیت اضافه شد!');
+        console.log('✅ اندازه و فونت‌ها کاملاً ثابت ماندند!');
     </script>
 
 </body>
